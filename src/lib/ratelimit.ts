@@ -54,3 +54,11 @@ export function clientIp(req: Request): string {
   const ip = fwd.split(",")[0].trim();
   return ip || "unknown";
 }
+
+/**
+ * 以 IP 为维度的全局失败限流：防止攻击者轮换用户名绕过「单用户名」限流做撞库。
+ * 仅统计失败，成功时由调用方 reset。
+ */
+export function hitIp(ip: string, limit: number, windowMs: number = WINDOW_MS): RateResult {
+  return hit("ipfail:" + ip, limit, windowMs);
+}

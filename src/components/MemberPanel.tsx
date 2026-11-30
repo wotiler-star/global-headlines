@@ -64,7 +64,7 @@ const AVATARS = ["😀","😄","😁","😆","😊","😇","🙂","😉","😍",
 export default function MemberPanel({ locale }: { locale: Locale }) {
   const d = getDict(locale);
   const router = useRouter();
-  const { user: authUser, ready } = useAuth();
+  const { user: authUser, ready, logout } = useAuth();
   const [tab, setTab] = useState<Tab>("overview");
   const [me, setMe] = useState<MeData | null>(null);
   const [arts, setArts] = useState<MyArt[] | null>(null);
@@ -234,8 +234,19 @@ export default function MemberPanel({ locale }: { locale: Locale }) {
       setOldPw("");
       setNewPw("");
       setConfirmPw("");
+      // 改密已吊销全部会话：清前端态并跳登录页重新认证
+      await logout();
+      window.location.assign(`/${locale}/login?next=${encodeURIComponent("/me")}`);
     } else {
-      flash(j.code === "too_short" ? d.memberPwShort : j.code === "wrong_old" ? d.memberPwWrong : "failed");
+      flash(
+        j.code === "too_short"
+          ? d.memberPwShort
+          : j.code === "wrong_old"
+          ? d.memberPwWrong
+          : j.code === "same_password"
+          ? d.memberPwWrong
+          : "failed"
+      );
     }
   };
 
@@ -281,6 +292,15 @@ export default function MemberPanel({ locale }: { locale: Locale }) {
           </button>
           <button className="btn btn-primary" onClick={() => router.push(`/${locale}/write`)}>
             {d.memberWriteNew}
+          </button>
+          <button
+            className="btn btn-ghost"
+            onClick={async () => {
+              await logout();
+              window.location.assign(`/${locale}`);
+            }}
+          >
+            {d.authLogout}
           </button>
         </div>
       </div>

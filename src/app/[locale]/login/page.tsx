@@ -1,6 +1,8 @@
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { isLocale, Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
+import { getCurrentUser } from "@/lib/auth";
 import AuthForm from "@/components/AuthForm";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +25,14 @@ export default async function LoginPage({ params, searchParams }: { params: Prom
         <p>Invalid locale.</p>
       </div>
     );
+  }
+  // 已登录用户不必再看登录表单：直接回会员中心（带 next 时回目标页）
+  const user = await getCurrentUser();
+  if (user) {
+    const dest = sp.next && sp.next.startsWith("/") && !sp.next.startsWith("//")
+      ? `/${loc}${sp.next === "/" ? "" : sp.next}`
+      : `/${loc}/me`;
+    redirect(dest);
   }
   // 只接受站内相对路径，杜绝 ?next=//evil.com 这类开放重定向
   const raw = sp.next || "/me";

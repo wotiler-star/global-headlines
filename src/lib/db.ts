@@ -326,11 +326,25 @@ export function getUserBySession(db: DatabaseSync, token: string | undefined) {
     db.prepare("DELETE FROM sessions WHERE token = ?").run(token);
     return undefined;
   }
-  return getUserById(db, sess.user_id);
+  const user = getUserById(db, sess.user_id);
+  // 封禁即时生效：即使会话未过期也不再放行，避免旧会话继续投稿/评论
+  if (user && user.banned === 1) return undefined;
+  return user;
 }
 
 export function deleteSession(db: DatabaseSync, token: string) {
   db.prepare("DELETE FROM sessions WHERE token = ?").run(token);
+}
+
+/** 吊销某用户的全部会话（改密/封禁/安全事件后调用） */
+export function deleteSessionsForUser(db: DatabaseSync, userId: number) {
+  db.prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
+}
+
+/** 批量清理过期会话，避免 sessions 表无限增长（低频调用即可） */
+export function purgeExpiredSessions(db: DatabaseSync): number {
+  const r = db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(Date.now());
+  return Number(r.changes || 0);
 }
 
 // ----------------------------- 收藏 / 关注 ------------------------------

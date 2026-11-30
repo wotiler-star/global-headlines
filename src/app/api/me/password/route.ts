@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, getUserByUsername, verifyPassword, updateUserPassword } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, revokeUserSessions } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +27,11 @@ export async function POST(req: NextRequest) {
   if (!row) return NextResponse.json({ code: "unauthorized" }, { status: 404 });
   const ok = await verifyPassword(oldPassword, row.password_hash);
   if (!ok) return NextResponse.json({ code: "wrong_old" }, { status: 400 });
+  if (newPassword === oldPassword) {
+    return NextResponse.json({ code: "same_password" }, { status: 400 });
+  }
   updateUserPassword(db, user.id, newPassword);
-  return NextResponse.json({ ok: true });
+  // 改密后吊销全部会话，强制重新登录（含当前会话），防止密码泄露后旧会话继续可用
+  await revokeUserSessions(user.id);
+  return NextResponse.json({ ok: true, relogin: true });
 }

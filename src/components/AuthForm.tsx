@@ -67,7 +67,9 @@ export default function AuthForm({ locale, mode, next }: { locale: Locale; mode:
 
   const go = (href: string) => window.location.assign(href);
 
-  const submit = async () => {
+  const submit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (busy) return;
     setErr(null);
     setNote(null);
     const u = username.trim();
@@ -76,7 +78,12 @@ export default function AuthForm({ locale, mode, next }: { locale: Locale; mode:
       if (!USER_RE.test(u)) return setErr(d.authUserFormat);
       if (nameState === "taken") return setErr(d.authUserTaken);
       if (password.length < 6) return setErr(d.authPwWeak);
+      if (password.length > 128) return setErr(d.authPwWeak);
       if (password !== confirm) return setErr(d.authPwMismatch);
+      // 邮箱选填，但填了就必须是合法格式（与后端一致）
+      if (email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
+        return setErr(d.authEmailOptional + " –");
+      }
     }
     if (!password) return setErr(d.authPassword + " –");
     setBusy(true);
@@ -108,7 +115,7 @@ export default function AuthForm({ locale, mode, next }: { locale: Locale; mode:
   };
 
   return (
-    <div className="auth-page">
+    <form className="auth-page" onSubmit={submit}>
       <h1>{mode === "register" ? d.authJoinTitle : d.authLoginTitle}</h1>
       <p className="member-muted">{mode === "register" ? d.authJoinSub : d.authLoginSub}</p>
       {next && mode === "login" && <p className="auth-next">{d.authNextHint}</p>}
@@ -149,6 +156,7 @@ export default function AuthForm({ locale, mode, next }: { locale: Locale; mode:
             value={password}
             type={showPw ? "text" : "password"}
             autoComplete={mode === "register" ? "new-password" : "current-password"}
+            maxLength={128}
             onChange={(e) => setPassword(e.target.value)}
           />
           <button type="button" className="md-btn" onClick={() => setShowPw((v) => !v)}>
@@ -186,8 +194,8 @@ export default function AuthForm({ locale, mode, next }: { locale: Locale; mode:
       {note && <div className="auth-note">{note}</div>}
 
       <div className="write-actions">
-        <button className="btn btn-primary" disabled={busy} onClick={submit}>
-          {mode === "register" ? d.authRegisterSubmit : d.authLoginSubmit}
+        <button className="btn btn-primary" type="submit" disabled={busy}>
+          {busy ? "…" : mode === "register" ? d.authRegisterSubmit : d.authLoginSubmit}
         </button>
         <a className="btn btn-ghost" href={mode === "register" ? `/${locale}/login?next=${encodeURIComponent(next)}` : `/${locale}/register?next=${encodeURIComponent(next)}`}>
           {mode === "register" ? d.authToLogin : d.authToRegister}
@@ -201,6 +209,6 @@ export default function AuthForm({ locale, mode, next }: { locale: Locale; mode:
           {d.authBackHome}
         </a>
       </div>
-    </div>
+    </form>
   );
 }
