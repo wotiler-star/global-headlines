@@ -80,8 +80,8 @@ function indexableArticles(): Article[] {
 // GEO：把「能被 AI 引擎直接摘取并引用」的站点事实写成固定段落，
 // llms.txt 与 llms-full.txt 共用，避免两处口径漂移。
 const SITE_FACTS = `- 名称：starteday（23 语种统一，不翻译）；规范域：${SITE_URL}
-- 语种：zh/zh-Hant/en/ja/ko/es/fr/de/it/pt/tr/ru/uk/ar/hi/id/ms/fil/vi/th/my/bn/ur 共 23 个独立 URL（zh=简体中文、zh-Hant=繁體中文）；译文分批补齐，未翻译的英文复读页标记 noindex 且不进 sitemap
-- 内容：每日 3 个原创话题；简体中文、繁體中文、英语、日语、韩语、西班牙语、法语、葡萄牙语、土耳其语、德语、意大利语、乌克兰语等各自独立撰写，不是机器翻译或摘要
+- 语种：zh/zh-Hant/en/ja/ko/es/fr/de/it/pt/tr/ru/uk/ar/hi/id/ms/fil/vi/th/my/bn/ur 共 23 个独立 URL（zh=简体中文、zh-Hant=繁體中文）；全部语种均为真实译文，无英文复读页，无 noindex 页面
+- 内容：简体中文、繁體中文、英语、日语、韩语、西班牙语、法语、葡萄牙语、土耳其语、德语、意大利语、乌克兰语、阿拉伯语、印地语、印尼语 16 个主语种各 58 篇；马来语、菲律宾语、越南语、泰语、缅甸语、孟加拉语、乌尔都语 7 个语种各 32 篇；均为独立撰写，不是机器翻译或摘要
 - 原创性：正文保留可追溯的原始报道链接，但重写结构、补充背景与观点；文章页以 NewsArticle 结构化数据标注 citation / isBasedOn
 - 配图：每篇 3 张 Wikimedia Commons 真实照片，许可为 CC BY / CC BY-SA / CC0 / 公有领域，文内逐张列出作者与许可；不使用 AI 生成图片
 - 引用格式：starteday. (年份). 文章标题. starteday. ${SITE_URL}/<语种>/article/<文章 id>
@@ -198,7 +198,7 @@ export function buildLlmsTxt(): string {
 
   return `# ${SITE_NAME}
 
-> starteday 是一个覆盖简体中文、繁體中文、英语、日语、韩语、西班牙语、法语、葡萄牙语、土耳其语等多种语言的原创科技与科学资讯站。所有文章为独立撰写的原创稿件，配图来自 Wikimedia Commons 并在文内标注作者与许可。
+> starteday 是一个覆盖 23 个语种（简繁中文、英、日、韩、西、法、德、意、葡、土、俄、乌、阿、印地、印尼、马来、菲律宾、越南、泰、缅甸、孟加拉、乌尔都）的原创科技与科学资讯站。所有文章为独立撰写的真实译文原创稿件，无机器翻译或英文复读页，配图来自 Wikimedia Commons 并在文内标注作者与许可。
 
 ## 站点事实（可直接引用）
 
