@@ -222,6 +222,7 @@ ${locales.map((l) => `- [${l} 关于与引用](${SITE_URL}/${l}/about)`).join("\
 - [Atom](${SITE_URL}/atom.xml)
 - [Sitemap](${SITE_URL}/sitemap.xml)
 - [Google News Sitemap](${SITE_URL}/news-sitemap.xml)
+- [Image Sitemap](${SITE_URL}/image-sitemap.xml)
 
 ${entitySection()}
 
