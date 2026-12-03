@@ -9,6 +9,7 @@ import BottomNav from "@/components/BottomNav";
 import BackToTop from "@/components/BackToTop";
 import GeoLocaleGuard from "@/components/GeoLocaleGuard";
 import PwaRegister from "@/components/PwaRegister";
+import GoogleTagManager from "@/components/GoogleTagManager";
 import VideoModalProvider from "@/components/VideoModal";
 import { AuthProvider } from "@/lib/auth-client";
 import { Suspense } from "react";
@@ -103,6 +104,8 @@ export default async function LocaleLayout({
   return (
     <html lang={meta.hreflang} dir={meta.dir} suppressHydrationWarning>
       <body>
+        {/* GTM 容器：body 顶部最先加载，捕获全站页面浏览与事件 */}
+        <GoogleTagManager />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
