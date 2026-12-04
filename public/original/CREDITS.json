@@ -1681,5 +1681,191 @@
         "size_kb": 347
       }
     ]
+  },
+  "iron-origin-stage": {
+    "cover": {
+      "file": "/original/iron-origin-stage-cover.webp",
+      "source": "Wikimedia Commons",
+      "commons_title": "File:Optimus bot at Tesla showroom - 20251118 - 01.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+      "artist": "Sikander",
+      "license": "CC BY-SA 4.0",
+      "size_kb": 59
+    },
+    "figs": [
+      {
+        "file": "/original/iron-origin-stage-fig1.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:JAC, Auto 2026, Zurich (20261104-P1099165).jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:JAC,_Auto_2026,_Zurich_(20261104-P1099165).jpg",
+        "artist": "Matti Blume",
+        "license": "CC BY-SA 4.0",
+        "size_kb": 46
+      },
+      {
+        "file": "/original/iron-origin-stage-fig2.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Humanoid robot at Science Square Tsukuba 2.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Humanoid_robot_at_Science_Square_Tsukuba_2.jpg",
+        "artist": "Syced",
+        "license": "CC0",
+        "size_kb": 132
+      }
+    ]
+  },
+  "gold-after-rate-hike": {
+    "cover": {
+      "file": "/original/gold-after-rate-hike-cover.webp",
+      "source": "Wikimedia Commons",
+      "commons_title": "File:Gold bullion bars.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Gold_bullion_bars.jpg",
+      "artist": "Stevebidmead",
+      "license": "CC0",
+      "size_kb": 160
+    },
+    "figs": [
+      {
+        "file": "/original/gold-after-rate-hike-fig1.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Frankfurt Stock Exchange (Ank Kumar) 01.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Frankfurt_Stock_Exchange_(Ank_Kumar)_01.jpg",
+        "artist": "Ank Kumar",
+        "license": "CC BY-SA 4.0",
+        "size_kb": 172
+      },
+      {
+        "file": "/original/gold-after-rate-hike-fig2.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Gold bars from Spanish treasure ships on display at the Mel Fisher Museum, Key West, Florida.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Gold_bars_from_Spanish_treasure_ships_on_display_at_the_Mel_Fisher_Museum,_Key_West,_Florida.jpg",
+        "artist": "OKJaguar",
+        "license": "CC BY 4.0",
+        "size_kb": 463
+      }
+    ]
+  },
+  "gta6-record-and-wait": {
+    "cover": {
+      "file": "/original/gta6-record-and-wait-cover.webp",
+      "source": "Wikimedia Commons",
+      "commons_title": "File:Gaming PC-Setup - Astaroth- The Completed System.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Gaming_PC-Setup_-_Astaroth-_The_Completed_System.jpg",
+      "artist": "Brian Wong",
+      "license": "CC BY-SA 2.0",
+      "size_kb": 110
+    },
+    "figs": [
+      {
+        "file": "/original/gta6-record-and-wait-fig1.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:InclusiveGameLab Person-with-PS5-Controller 4 CC-BY-SA.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Person-with-PS5-Controller_4_CC-BY-SA.jpg",
+        "artist": "InclusiveGameLab",
+        "license": "CC BY-SA 4.0",
+        "size_kb": 94
+      },
+      {
+        "file": "/original/gta6-record-and-wait-fig2.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:InclusiveGameLab 2-Xbox-Controller 1 CC-BY-SA.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:InclusiveGameLab_2-Xbox-Controller_1_CC-BY-SA.jpg",
+        "artist": "InclusiveGameLab",
+        "license": "CC BY-SA 4.0",
+        "size_kb": 186
+      }
+    ]
+  },
+  "pico-space-pro-headset": {
+    "cover": {
+      "file": "/original/pico-space-pro-headset-cover.webp",
+      "source": "Wikimedia Commons",
+      "commons_title": "File:Virtual reality headset.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Virtual_reality_headset.jpg",
+      "artist": "FloppaIngénieur",
+      "license": "CC BY 4.0",
+      "size_kb": 46
+    },
+    "figs": [
+      {
+        "file": "/original/pico-space-pro-headset-fig1.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:InclusiveGameLab Person-Playing-Virtual-Reality 10 CC-BY-SA.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Person-Playing-Virtual-Reality_10_CC-BY-SA.jpg",
+        "artist": "InclusiveGameLab",
+        "license": "CC BY-SA 4.0",
+        "size_kb": 226
+      },
+      {
+        "file": "/original/pico-space-pro-headset-fig2.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:VR Box (Virtual Reality Glasses), Krimpen aan den IJssel (2020).jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:VR_Box_(Virtual_Reality_Glasses),_Krimpen_aan_den_IJssel_(2020).jpg",
+        "artist": "Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 Intern",
+        "license": "CC BY-SA 4.0",
+        "size_kb": 62
+      }
+    ]
+  },
+  "meta-muse-charm-pendant": {
+    "cover": {
+      "file": "/original/meta-muse-charm-pendant-cover.webp",
+      "source": "Wikimedia Commons",
+      "commons_title": "File:Echo Dot (3rd Gen) 02.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Echo_Dot_(3rd_Gen)_02.jpg",
+      "artist": "Samuel Wiki",
+      "license": "CC0",
+      "size_kb": 150
+    },
+    "figs": [
+      {
+        "file": "/original/meta-muse-charm-pendant-fig1.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Amazon Echo 2nd gen.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_2nd_gen.jpg",
+        "artist": "The Unwinder",
+        "license": "CC BY-SA 2.0",
+        "size_kb": 193
+      },
+      {
+        "file": "/original/meta-muse-charm-pendant-fig2.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Garmin Venu 3 (a).JPG",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Garmin_Venu_3_(a).JPG",
+        "artist": "C.Stadler/Bwag",
+        "license": "CC BY-SA 4.0",
+        "size_kb": 61
+      }
+    ]
+  },
+  "electromagnetic-diffraction-neural-chip": {
+    "cover": {
+      "file": "/original/electromagnetic-diffraction-neural-chip-cover.webp",
+      "source": "Wikimedia Commons",
+      "commons_title": "File:EPROM Microchip SuperMacro.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:EPROM_Microchip_SuperMacro.jpg",
+      "artist": "Zephyris",
+      "license": "CC BY-SA 3.0",
+      "size_kb": 146
+    },
+    "figs": [
+      {
+        "file": "/original/electromagnetic-diffraction-neural-chip-fig1.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Computer Circuit Board MOD 45153625.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Computer_Circuit_Board_MOD_45153625.jpg",
+        "artist": "Harland Quarrington",
+        "license": "OGL v1.0",
+        "size_kb": 199
+      },
+      {
+        "file": "/original/electromagnetic-diffraction-neural-chip-fig2.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Computer Circuit Board MOD 45153622.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File:Computer_Circuit_Board_MOD_45153622.jpg",
+        "artist": "Harland Quarrington",
+        "license": "OGL v1.0",
+        "size_kb": 155
+      }
+    ]
   }
 }

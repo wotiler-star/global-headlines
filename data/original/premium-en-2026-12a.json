@@ -1,0 +1,131 @@
+[
+  {
+    "id": "rss-orig-pico-space-pro-headset-2026-12a-en",
+    "title": "PICO Space Pro Arrives: 264g, 10ms, and Nearly 4000PPI in One Headset",
+    "summary": "ByteDance's PICO has put the Space Pro on sale in China, with a homegrown chip driving latency down to 10ms and the whole headset weighing just 264g. Creation, cinema, gaming and office work all land in one device, and the entry point to spatial computing just shifted again.",
+    "tags": [
+      "PICO",
+      "Virtual Reality",
+      "Headset",
+      "Spatial Computing",
+      "Chips"
+    ],
+    "category": "tech",
+    "locale": "en",
+    "source": "starteday Original",
+    "sourceUrl": "https://news.qq.com/rain/a/20261202A0B7EH00",
+    "author": "starteday Editorial",
+    "publishedAt": 1796312881873,
+    "readMinutes": 6,
+    "pinned": 1,
+    "body": [
+      "On December 2, ByteDance's PICO unveiled its next-generation headset, the Space Pro, with units going on sale in China the same day. The 256GB model is priced at 15999 yuan, or 13499 yuan during the launch sale; the 512GB version comes in at 17499 yuan, falling to 14999 yuan for early buyers. That is real money, but the price tag is not the most interesting part of the story.",
+      "The numbers worth circling are three: 264g, 10ms, and nearly 4000PPI. Each one takes aim at a complaint that has dogged VR headsets for years: they are too heavy, they make people queasy, and the picture can look soft.",
+      "Start with weight. The Space Pro tips the scales at 264 grams, against 515g for Meta's Quest 3 and roughly 750 to 800g for Apple's Vision Pro. Anyone who has worn a headset knows that weight decides how long you can keep it on. PICO says the Space Pro stays comfortable for more than 2 hours at a stretch, an ambitious claim in this product category.",
+      "Now the 10 milliseconds figure. A PICO spokesperson walked through a detail most people never think about: our eyes see the world with almost no delay, but inside a VR headset an image has to travel through camera capture, rendering, display output and optical lenses before it reaches your eyes. The whole chain has to finish within 20 milliseconds, or the brain notices that the picture and the body's sense of motion are out of sync, and motion sickness follows.",
+      "PICO spent four years developing its own PICO Luna processor to squeeze that chain down to 10ms. It is the result of a custom XR chip working alongside a flagship system-on-chip, and it is the company's central technical bet on this product.",
+      "Third, the display. Every Space Pro ships with a new-generation Micro-OLED panel delivering 4K-class ultra-high-definition output to both eyes and a pixel density of nearly 4000PPI. The key metric here is angular resolution: 40PPD on average, with more than 45PPD at the center of the field of view. Higher PPD means a weaker screen-door effect, that grainy feeling of looking through a mesh, so text looks noticeably sharper, which matters most when you are working.",
+      "PICO groups the use cases into four buckets around those strengths: creation, watching films, gaming and PCVR, and office work. The grouping says a lot about where headsets are heading, from pure entertainment to a portable big-screen workstation.",
+      "AI is folded into the spatial experience as well, handling content generation, spatial interaction and everyday tasks. How far that goes in practice remains to be seen, but the direction is clear: spatial computing plus AI is the combination hardware makers have been betting on over the past couple of years.",
+      "Strong specs do not automatically translate into a good experience. How the 264g is distributed across your face, whether the 10ms figure holds up in every scenario, and how the Micro-OLED panel behaves in bright light are all things you can only judge by using it. The launch-day numbers are just a starting point.",
+      "Price is harder to set aside. With a launch price starting at 13499 yuan, you could also buy a well-equipped high-performance laptop or a full mainstream game console for that money. Space Pro will need more than a spec sheet to justify the difference.",
+      "The bigger question is the ecosystem. A headset has never been defined by hardware alone: the amount of content, developer support and how often people actually pick it up decide whether it ends up gathering dust. PICO has ByteDance's content system behind it in China, but turning a headset into an everyday device takes more genuine must-have apps.",
+      "From an industry standpoint, Space Pro reflects a broader shift: hardware teams in China are moving from assembling and integrating parts to developing core components in-house. Four years to build one chip may sound long in consumer electronics, but it is a road that cannot really be skipped.",
+      "For ordinary buyers, it is still early to call. If you have been waiting for a lighter headset, Space Pro is worth watching; if you are simply curious, it makes sense to wait for the first hands-on reviews before deciding.",
+      "Spatial computing still has a long road ahead, but at least on this round, the spec sheet has no obvious weak spots. The rest is up to time and to users."
+    ],
+    "cover": "/original/pico-space-pro-headset-cover.webp",
+    "images": [
+      "/original/pico-space-pro-headset-cover.webp",
+      "/original/pico-space-pro-headset-fig1.webp",
+      "/original/pico-space-pro-headset-fig2.webp"
+    ],
+    "imageCount": 3
+  },
+  {
+    "id": "rss-orig-meta-muse-charm-pendant-2026-12a-en",
+    "title": "$299 for an AI Pendant: Meta Wants Its Agent to Run Without a Phone",
+    "summary": "Meta's Muse Charm wearable is on sale for $299, with 24-hour battery life and its own 5G connection. It is an attempt to pull the AI agent out of the phone and into dedicated hardware; whether buyers will pay for that is still an open question.",
+    "tags": [
+      "Meta",
+      "AI Hardware",
+      "AI Agents",
+      "Wearables",
+      "Consumer Tech"
+    ],
+    "category": "tech",
+    "locale": "en",
+    "source": "starteday Original",
+    "sourceUrl": "https://k.sina.com.cn/article_2868676035_aafc85c302002094p.html",
+    "author": "starteday Editorial",
+    "publishedAt": 1796312881873,
+    "readMinutes": 6,
+    "pinned": 1,
+    "body": [
+      "On December 2, Meta put a price on its wearable AI device, the Muse Charm: $299. Buyers in the US get a year of free Verizon 5G service with the purchase, orders are open now, and the device arrives in Meta's physical retail stores on December 3.",
+      "The gadget first appeared at the Connect event in September, and its purpose is narrow on purpose: to give Meta's Muse personal AI agent a dedicated home. It is palm-sized, with a 2-inch OLED touchscreen, a 5-megapixel front camera and a 9-megapixel rear camera, a fingerprint sensor, and support for Wi-Fi, Bluetooth and standalone 5G.",
+      "The headline feature is independence from the phone. Muse Charm can run AI tasks on its own, sorting email, looking up travel plans, managing schedules and handling shopping, with up to 24 hours of battery life. You do not have to tether it to a handset: it connects to the network and does the computing by itself.",
+      "Meta was careful to note that the microphone and camera are not always on and do not record on their own. That clarification was needed: privacy arguments around AI wearables have barely let up over the past few years.",
+      "The business logic is worth a closer look. Meta has long relied on advertising revenue from Facebook and Instagram, but those apps run on Apple's iOS and Google's Android, leaving the company dependent on others for user reach and app distribution.",
+      "With Muse AI and the matching hardware, Meta wants a more independent entry point to users, plus revenue sources beyond advertising, including subscriptions to AI services and commissions on transactions. The Muse app is reported to have passed 10 million users since it went live in September, giving the hardware a ready-made pool of potential buyers.",
+      "There are even reports that some Instagram users save posts and send them to Muse, adding to how often they use the AI service. That kind of cross-platform habit is exactly what Meta is hoping to see.",
+      "The skepticism is just as loud. Humane's AI Pin ended up shutting down, and other AI wearables such as Friend never broke through to a wide audience. Both cases point to the same question: do consumers actually want a dedicated AI device?",
+      "After all, phones and smart glasses already cover most AI agent functions. Spending nearly another $300 on a second device needs a pretty solid reason.",
+      "The pendant's strengths are being ready at all times and staying out of the way. You do not pull out a phone, unlock it and open an app; a voice command or a tap is enough. That low-friction interaction does have value in certain moments, like sorting email while walking or checking a route before getting in the car.",
+      "The downsides are obvious too: one more device to charge and one more thing to carry. For anyone already used to solving everything with a phone, that is a burden rather than a convenience.",
+      "A year of free Verizon 5G is a smart promotion that lowers the upfront barrier. But what happens after 12 months? Do users keep paying, or does the device end up in a drawer? That question will only be answered next year.",
+      "Seen from the industry's point of view, Muse Charm is an important test. If it works, dedicated AI hardware could see a wave of followers; if it repeats Humane's ending, the industry will feel more certain than ever that AI's destination is software, not a new gadget.",
+      "The market will settle the $299 question."
+    ],
+    "cover": "/original/meta-muse-charm-pendant-cover.webp",
+    "images": [
+      "/original/meta-muse-charm-pendant-cover.webp",
+      "/original/meta-muse-charm-pendant-fig1.webp",
+      "/original/meta-muse-charm-pendant-fig2.webp"
+    ],
+    "imageCount": 3
+  },
+  {
+    "id": "rss-orig-electromagnetic-diffraction-neural-chip-2026-12a-en",
+    "title": "A Neural Network at the Speed of Light: Researchers Shrink a Rack to a Coin",
+    "summary": "A Southeast University team has unveiled a programmable electromagnetic diffraction network in the microwave band that computes as waves pass through metamaterials, with latency down to 2.05ns and a prototype chip measuring 26.5mm × 16.8mm. It is a direct challenge to the von Neumann architecture.",
+    "tags": [
+      "Electromagnetic Computing",
+      "Neural Networks",
+      "Metamaterials",
+      "Chips",
+      "Research Breakthrough"
+    ],
+    "category": "science",
+    "locale": "en",
+    "source": "starteday Original",
+    "sourceUrl": "https://www.stdaily.com/web/gdxw/2026-12/03/content_624035.html",
+    "author": "starteday Editorial",
+    "publishedAt": 1796312881873,
+    "readMinutes": 7,
+    "pinned": 1,
+    "body": [
+      "On December 3, the School of Information Science and Engineering at Southeast University unveiled a first-of-its-kind technology: a microwave-band programmable electromagnetic diffraction neural network. Its answer is unusual. Instead of having a CPU or GPU calculate layer by layer, it sends information-carrying electromagnetic waves through special materials at the speed of light, completing the neural network computation as the waves travel.",
+      "To see why that matters, start with how a conventional computer works. Under the von Neumann architecture, data is shuttled back and forth between the CPU, GPU and memory, with one step completed before the next begins. That shuffling is itself a bottleneck, especially now that AI models keep getting bigger.",
+      "The Southeast University team's approach changes the rules: modulate information such as images or signals directly onto electromagnetic waves, then pass them through layer upon layer of metasurface units. Each unit acts as a diffraction source and pushes the wave onward. The computation gets done while the information is in motion.",
+      "Associate researcher Ma Qian compares it to building a 'light-speed overpass': information does not stop and wait to be processed, it is processed on the way.",
+      "How fast is it? Computation latency is as low as 2.05ns. To put that in perspective, a nanosecond is one billionth of a second, and 2.05 nanoseconds is basically just the time the wave needs to cross that distance, with almost no extra processing overhead at all.",
+      "The architecture is also unusually flexible: every physical neural unit in the information metasurface can be programmed independently, so the same hardware can switch between different tasks. That addresses the usual limitation of custom chips, which tend to be good at only one thing.",
+      "The team had already built a 5-layer electromagnetic neural network from fully programmable metasurfaces. On digital images including classic oil paintings such as the Mona Lisa, portraits and landscapes, it achieved recognition accuracy of more than 90%.",
+      "Engineering is where it gets more interesting. Working with other universities, the team used semiconductor processes to equivalently integrate diffraction structures that had been spread out in space as circuitry in a tiny footprint, producing a prototype chip measuring 26.5mm × 16.8mm.",
+      "The size comparison is easy to grasp: compared with a traditional microwave diffraction neural network, the new chip is smaller by more than two orders of magnitude, shrinking a bulky rack of equipment down to the size of a coin.",
+      "The applications are concrete: high-speed identification of targets in radar sensing, high-throughput passenger screening at high-speed rail stations, and on-device electromagnetic sensing and computing for robots and robot dogs. What these scenarios share is a need for extremely low latency, along with real demands on computing power and energy use.",
+      "Ma Qian is clear-eyed about the limits. He says a long road remains before real industrial use, with plenty of engineering problems still to solve: how to control computation precision, how to improve consistency, and how to keep chip power consumption in check.",
+      "That comment captures the usual position of frontier research: between a neat number in the lab and a reliable solution you can put in a product sit a great many engineering details.",
+      "Even so, the attempt to challenge the von Neumann architecture has value in itself. As conventional computing approaches physical limits, trying another route may be necessary, even if that route is still only a prototype today.",
+      "From a rack of equipment to a coin is not a giant step, but the direction is clear."
+    ],
+    "cover": "/original/electromagnetic-diffraction-neural-chip-cover.webp",
+    "images": [
+      "/original/electromagnetic-diffraction-neural-chip-cover.webp",
+      "/original/electromagnetic-diffraction-neural-chip-fig1.webp",
+      "/original/electromagnetic-diffraction-neural-chip-fig2.webp"
+    ],
+    "imageCount": 3
+  }
+]

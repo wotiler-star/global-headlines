@@ -1,0 +1,131 @@
+[
+  {
+    "id": "rss-orig-pico-space-pro-headset-2026-12a-es",
+    "title": "264 gramos, 10 milisegundos y 4.000 PPI: ByteDance lleva los visores de RV a otro nivel",
+    "summary": "PICO Space Pro ya está a la venta: su chip propio reduce la latencia de imagen a 10 milisegundos y pesa solo 264 gramos. Este visor reúne creación, cine, juegos y oficina en un mismo dispositivo, y redefine las barreras de la computación espacial.",
+    "tags": [
+      "PICO",
+      "Realidad virtual",
+      "Visor",
+      "Computación espacial",
+      "Chip"
+    ],
+    "category": "tech",
+    "locale": "es",
+    "source": "Redacción starteday",
+    "sourceUrl": "https://news.qq.com/rain/a/20261202A0B7EH00",
+    "author": "Redacción starteday",
+    "publishedAt": 1796312881873,
+    "readMinutes": 6,
+    "pinned": 1,
+    "body": [
+      "El 2 de diciembre, PICO —la filial de ByteDance— presentó oficialmente su nueva generación de visores, el Space Pro, que ese mismo día salió a la venta en China. La versión de 256 GB tiene un precio de 15.999 yuanes, con un precio de lanzamiento de 13.499 yuanes; la de 512 GB cuesta 17.499 yuanes y 14.999 yuanes en su estreno. No es barato, pero ahí no está lo más interesante.",
+      "Lo verdaderamente interesante son tres cifras: 264 gramos, 10 milisegundos y cerca de 4.000 PPI. Estos tres números apuntan directamente a las tres quejas históricas de los visores de realidad virtual: que pesan demasiado, que marean y que la imagen se ve borrosa.",
+      "Empecemos por el peso. El Space Pro pesa 264 gramos en total; para comparar, el Meta Quest 3 llega a los 515 gramos y el Vision Pro de Apple ronda los 750 a 800 gramos. Quien ha usado un visor sabe que el peso determina directamente cuánto tiempo puedes llevarlo puesto. Según PICO, se puede usar con comodidad durante más de 2 horas, una cifra bastante ambiciosa dentro de su categoría.",
+      "Pasemos a los 10 milisegundos. Un portavoz de PICO explicó un detalle que pasa inadvertido para muchos: el ojo humano percibe el mundo casi sin retraso, pero con un visor de RV la imagen debe recorrer toda una cadena —captación por las cámaras, renderizado, visualización en pantalla y lentes ópticas— antes de llegar al ojo. Ese recorrido tiene que completarse en menos de 20 milisegundos; si no, el cerebro detecta que la imagen y las sensaciones corporales van desincronizadas, y aparece el mareo.",
+      "Para lograrlo, PICO dedicó cuatro años a desarrollar su propio procesador PICO Luna, con el que ha reducido esa cadena a 10 milisegundos. Es el fruto de la colaboración entre un chip XR propio y un SoC insignia de doble núcleo, y constituye la apuesta tecnológica central de este producto.",
+      "El tercer elemento es la pantalla. Toda la gama Space Pro incorpora una nueva generación de micro-OLED, con salida ultra nítida de calidad 4K para ambos ojos y una densidad de píxeles cercana a los 4.000 PPI. La clave está en la resolución angular: una media de 40 PPD y más de 45 PPD en el centro del campo de visión. Cuanto mayor es el PPD, más débil es el efecto puerta mosquitera —esa sensación granulada de mirar el mundo a través de una malla—, lo que mejora notablemente la nitidez del texto, algo especialmente importante para el trabajo de oficina.",
+      "A partir de estas tres bases, PICO organiza los escenarios de uso en cuatro categorías: creación, cine, juegos y PC VR, y oficina. Esta división resulta muy reveladora: el visor está pasando de ser un simple dispositivo de entretenimiento a convertirse en una «estación de trabajo de gran pantalla que se lleva encima».",
+      "La inteligencia artificial también se ha integrado en la experiencia espacial. El dispositivo sirve para generar contenido, interactuar en el espacio y realizar tareas cotidianas. Hasta dónde llega realmente habrá que comprobarlo en el uso real, pero la dirección está clara: computación espacial más IA es la combinación por la que apuestan los fabricantes de hardware desde hace dos años.",
+      "Ahora bien, unas cifras atractivas no garantizan una buena experiencia. Cómo se distribuyen esos 264 gramos, si los 10 milisegundos de latencia se mantienen en todos los escenarios y cómo se comporta el micro-OLED con luz intensa son cuestiones que solo se pueden verificar probándolo. Los números de la presentación son solo el punto de partida.",
+      "El precio es otro tema ineludible. Con un precio de lanzamiento desde 13.499 yuanes, por esa cantidad ya se puede comprar un portátil de alto rendimiento bien configurado o todo un conjunto de consolas de juegos convencionales. Para demostrar que vale la diferencia, al Space Pro no le basta con una tabla de especificaciones.",
+      "El problema más grande está en el ecosistema. La experiencia de un visor de RV nunca depende solo del hardware: la cantidad de contenido, el apoyo de los desarrolladores y la frecuencia de uso diario deciden si acabará olvidado en un cajón. PICO cuenta en China con el respaldo del sistema de contenidos de ByteDance, pero para convertir el visor en un dispositivo de uso cotidiano hacen falta más aplicaciones verdaderamente imprescindibles.",
+      "Desde la perspectiva del sector, el lanzamiento del Space Pro refleja una tendencia: los equipos de hardware chinos están pasando del «ensamblaje e integración» al «desarrollo propio de componentes clave». Dedicar cuatro años a pulir un chip no es poco en la industria de la electrónica de consumo, pero es un camino inevitable.",
+      "Para el consumidor medio, todavía es pronto para sacar conclusiones. Si ya estabas esperando un visor más ligero, el Space Pro merece tu atención; si solo sientes curiosidad, conviene esperar a que aparezcan las primeras reseñas reales antes de decidir.",
+      "El camino de la computación espacial aún es largo, pero al menos esta vez la tabla de especificaciones no muestra carencias evidentes. Lo demás lo dirán el tiempo y los usuarios."
+    ],
+    "cover": "/original/pico-space-pro-headset-cover.webp",
+    "images": [
+      "/original/pico-space-pro-headset-cover.webp",
+      "/original/pico-space-pro-headset-fig1.webp",
+      "/original/pico-space-pro-headset-fig2.webp"
+    ],
+    "imageCount": 3
+  },
+  {
+    "id": "rss-orig-meta-muse-charm-pendant-2026-12a-es",
+    "title": "299 dólares por un «colgante de IA»: Meta quiere que los agentes inteligentes funcionen sin el móvil",
+    "summary": "El dispositivo de IA personal de Meta, Muse Charm, ya está a la venta: 299 dólares, 24 horas de autonomía y conexión independiente. Intenta sacar los agentes de IA del teléfono, pero queda por ver si el público pagará por un hardware específico.",
+    "tags": [
+      "Meta",
+      "Hardware de IA",
+      "Agente inteligente",
+      "Dispositivo wearable",
+      "Tecnología de consumo"
+    ],
+    "category": "tech",
+    "locale": "es",
+    "source": "Redacción starteday",
+    "sourceUrl": "https://k.sina.com.cn/article_2868676035_aafc85c302002094p.html",
+    "author": "Redacción starteday",
+    "publishedAt": 1796312881873,
+    "readMinutes": 6,
+    "pinned": 1,
+    "body": [
+      "El 2 de diciembre, Meta anunció oficialmente el precio de su hardware de IA personal, el Muse Charm: 299 dólares. Los compradores en Estados Unidos reciben un año de servicio 5G gratuito de Verizon; ya se puede reservar y el 3 de diciembre llega a las tiendas físicas de Meta.",
+      "El dispositivo se presentó por primera vez en la conferencia Connect de este septiembre, y su enfoque está muy claro: servir de soporte específico para el agente de IA personal Muse de Meta. Del tamaño de la palma de la mano, cuenta con una pantalla táctil OLED de 2 pulgadas, una cámara frontal de 5 megapíxeles y otra trasera de 9, sensor de huella dactilar y compatibilidad con Wi-Fi, Bluetooth y 5G independiente.",
+      "El argumento clave es «independizarse del móvil». El Muse Charm puede ejecutar tareas de IA por su cuenta: organizar correos, consultar planes de viaje, gestionar la agenda o hacer compras, con una autonomía máxima de 24 horas. No hace falta conectarlo al teléfono: se conecta a la red y procesa la información por sí mismo.",
+      "Meta subraya que el micrófono y la cámara del dispositivo no permanecen activos de forma continua ni graban por iniciativa propia. Esta aclaración era necesaria: en los últimos años, las polémicas sobre privacidad de los dispositivos wearables de IA prácticamente no han cesado.",
+      "Las intenciones comerciales merecen aún más análisis. Meta depende desde hace tiempo de los ingresos publicitarios de plataformas como Facebook e Instagram, pero estas aplicaciones funcionan sobre iOS de Apple y Android de Google, lo que limita su alcance a los usuarios y la distribución de sus apps.",
+      "Con Muse AI y su hardware asociado, Meta pretende construir una puerta de entrada más independiente para los usuarios y explorar fuentes de ingresos más allá de la publicidad, como las suscripciones a servicios de IA y las comisiones por transacciones. Según lo informado, la aplicación Muse superó los diez millones de usuarios desde su lanzamiento en septiembre, lo que ha creado una base potencial para el hardware.",
+      "Incluso se ha informado de que algunos usuarios de Instagram guardan publicaciones y las envían a Muse, lo que aumenta la frecuencia de uso del servicio de IA. Este tipo de hábito entre plataformas es precisamente lo que Meta espera fomentar.",
+      "Pero las dudas también son considerables. El Humane AI Pin dejó de funcionar definitivamente, y otros wearables de IA como Friend no lograron ganar una influencia generalizada. Estos casos apuntan a una misma pregunta: ¿necesitan realmente los consumidores un dispositivo específico para la IA?",
+      "Después de todo, los teléfonos y las gafas inteligentes ya pueden cubrir la mayor parte de las funciones de un agente de IA. Para justificar casi 300 dólares adicionales en un dispositivo extra, el motivo tiene que ser muy sólido.",
+      "La ventaja del colgante de IA reside en estar «siempre disponible» y «no molestar». No hay que sacar el móvil, desbloquearlo ni abrir una aplicación: basta con la voz o un toque para activarlo. Esta interacción de baja fricción resulta útil en determinadas situaciones, como organizar correos mientras se camina o consultar la ruta antes de conducir.",
+      "Pero las desventajas también son evidentes: un dispositivo más que cargar y otro objeto más que llevar encima. Para quien ya está acostumbrado a resolverlo todo con el móvil, esto es una carga y no una comodidad.",
+      "El año de 5G gratuito de Verizon es una estrategia promocional inteligente que reduce la barrera inicial. Pero, ¿qué ocurre después del primer año? ¿Los usuarios seguirán pagando o guardarán el dispositivo en un cajón? Esta incógnita solo se resolverá el próximo año.",
+      "Desde el punto de vista del sector, el Muse Charm es una prueba importante. Si funciona, el hardware de IA específico vivirá una oleada de seguidores; si corre la misma suerte que Humane, la industria se convencerá aún más de que el destino de la IA está en el software, no en un nuevo hardware.",
+      "La respuesta de los 299 dólares la dará el mercado."
+    ],
+    "cover": "/original/meta-muse-charm-pendant-cover.webp",
+    "images": [
+      "/original/meta-muse-charm-pendant-cover.webp",
+      "/original/meta-muse-charm-pendant-fig1.webp",
+      "/original/meta-muse-charm-pendant-fig2.webp"
+    ],
+    "imageCount": 3
+  },
+  {
+    "id": "rss-orig-electromagnetic-diffraction-neural-chip-2026-12a-es",
+    "title": "Calculando redes neuronales a la velocidad de la luz: un equipo chino reduce un armario a una moneda",
+    "summary": "Un equipo de la Universidad del Sureste presenta una «red neuronal de difracción electromagnética programable en microondas»: las ondas electromagnéticas atraviesan un metamaterial para calcular, con una latencia de 2,05 nanosegundos y un prototipo de 26,5 mm × 16,8 mm. Un intento de desafiar la arquitectura de von Neumann.",
+    "tags": [
+      "Computación electromagnética",
+      "Red neuronal",
+      "Metamaterial",
+      "Chip",
+      "Avance científico"
+    ],
+    "category": "science",
+    "locale": "es",
+    "source": "Redacción starteday",
+    "sourceUrl": "https://www.stdaily.com/web/gdxw/2026-12/03/content_624035.html",
+    "author": "Redacción starteday",
+    "publishedAt": 1796312881873,
+    "readMinutes": 7,
+    "pinned": 1,
+    "body": [
+      "El 3 de diciembre, la Escuela de Ciencias e Información de la Universidad del Sureste presentó una tecnología pionera: la «red neuronal de difracción electromagnética programable en la banda de microondas». Su propuesta es singular: en lugar de calcular capa a capa con CPU y GPU, hace que las ondas electromagnéticas portadoras de información atraviesen un material especial a la velocidad de la luz y completen el cálculo de la red neuronal mientras se propagan.",
+      "Para entender la importancia de esto, conviene recordar cómo funcionan los ordenadores tradicionales. Bajo la arquitectura de von Neumann, los datos se trasladan constantemente entre la CPU, la GPU y la memoria, y se calcula un paso tras otro. Ese traslado es en sí mismo un cuello de botella, sobre todo desde que los modelos de IA no dejan de crecer.",
+      "El equipo de la Universidad del Sureste propone cambiar las reglas: modular directamente imágenes, señales y demás información sobre una onda electromagnética y hacer que esta atraviese capa tras capa de unidades de metamaterial. Cada unidad actúa como una fuente de difracción que propaga la onda hacia delante. Así, el cálculo se realiza mientras la información avanza.",
+      "El investigador asociado Ma Qian lo explica con una metáfora: es como construir un «paso a desnivel a la velocidad de la luz», donde la información no se detiene a esperar su procesamiento, sino que se procesa de camino.",
+      "¿Y el resultado? La latencia de cálculo baja hasta 2,05 nanosegundos. ¿Qué significa esta cifra? Un nanosegundo es la milmillonésima parte de un segundo, y 2,05 nanosegundos equivalen básicamente al tiempo que tarda la onda electromagnética en recorrer esa distancia, con un gasto de procesamiento adicional casi nulo.",
+      "Resulta aún más flexible porque esta arquitectura permite programar de forma independiente cada unidad neuronal física del metamaterial de información, de modo que un mismo conjunto de hardware puede alternar entre distintas tareas. Esto resuelve el problema habitual de los chips específicos, que «solo saben hacer una cosa».",
+      "El equipo ya había construido anteriormente una red neuronal electromagnética formada por 5 capas de metamaterial totalmente programables, capaz de reconocer imágenes digitales —retratos de óleos clásicos como la Mona Lisa y paisajes— con una precisión superior al 90 %.",
+      "Lo más destacable, sin embargo, es la ingeniería detrás del proyecto. Junto a otras universidades, el equipo utilizó procesos semiconductores para integrar en circuito, en un espacio mínimo, unas estructuras de difracción que antes se desplegaban capa a capa en el aire, y fabricó un prototipo de chip de 26,5 mm × 16,8 mm.",
+      "La comparación de tamaños es evidente: frente a una red neuronal de difracción de microondas tradicional, el nuevo chip es más de dos órdenes de magnitud más pequeño, como si se hubiera miniaturizado un voluminoso armario hasta convertirlo en una moneda.",
+      "Las aplicaciones previstas son también muy concretas: reconocimiento de alta velocidad de objetivos mediante radar, control de seguridad de grandes flujos de personas en estaciones de tren de alta velocidad y computación electromagnética en el dispositivo para robots y perros robóticos. Lo que tienen en común estos escenarios es la necesidad de una latencia extremadamente baja y unos requisitos exigentes de consumo energético.",
+      "Pero Ma Qian es consciente de la realidad. Señala que todavía queda un largo camino para una aplicación industrial real y que hay numerosos problemas de ingeniería por resolver: cómo controlar la precisión del cálculo, cómo mejorar su consistencia y cómo limitar el consumo del chip son aspectos que deben perfeccionarse.",
+      "Sus palabras ponen de relieve la situación habitual de este tipo de investigación de vanguardia: entre las cifras brillantes del laboratorio y una solución fiable que se pueda integrar en un producto hay una gran cantidad de detalles de ingeniería.",
+      "Dicho esto, el simple hecho de desafiar la arquitectura de von Neumann ya tiene valor. Cuando la arquitectura informática tradicional se acerca a sus límites físicos, quizá sea necesario tomar otro camino, aunque hoy no sea más que un prototipo.",
+      "Del armario a la moneda, el paso no es grande, pero la dirección está muy clara."
+    ],
+    "cover": "/original/electromagnetic-diffraction-neural-chip-cover.webp",
+    "images": [
+      "/original/electromagnetic-diffraction-neural-chip-cover.webp",
+      "/original/electromagnetic-diffraction-neural-chip-fig1.webp",
+      "/original/electromagnetic-diffraction-neural-chip-fig2.webp"
+    ],
+    "imageCount": 3
+  }
+]

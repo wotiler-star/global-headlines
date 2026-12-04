@@ -10,8 +10,9 @@ const ROOT = process.cwd();
 const DIR = join(ROOT, "data", "original");
 const s2t = Converter({ from: "cn", to: "tw" });
 
-// 读取所有简体原创稿（premium-2026-11*.json，locale=zh，基础 id 无语种后缀）
-const zhFiles = readdirSync(DIR).filter((f) => /^premium-2026-11.*\.json$/.test(f));
+// 读取所有简体原创稿（premium-YYYY-MM*.json，locale=zh，基础 id 无语种后缀）。
+// 正则只认「premium-数字年-数字月 + 可选批次字母」，天然排除 premium-en-/premium-zh-Hant- 等语种文件。
+const zhFiles = readdirSync(DIR).filter((f) => /^premium-\d{4}-\d{2}[a-z]*\.json$/.test(f));
 const seen = new Set();
 const articles = [];
 for (const f of zhFiles) {

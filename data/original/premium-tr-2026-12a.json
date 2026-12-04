@@ -1,0 +1,131 @@
+[
+  {
+    "id": "rss-orig-pico-space-pro-headset-2026-12a-tr",
+    "title": "264 gram, 10 milisaniye, 4.000 PPI: ByteDance VR kulaklığı yeni bir eşiği aştı",
+    "summary": "PICO Space Pro satışa çıktı; şirketin kendi geliştirdiği çip gecikmeyi 10 milisaniyeye indirirken cihaz yalnızca 264 gram geliyor. Üretim, film, oyun ve ofis kullanımını tek bir cihazda toplayan kulaklık, uzamsal hesaplamanın eşiğini yeniden belirliyor.",
+    "tags": [
+      "PICO",
+      "Sanal gerçeklik",
+      "Kulaklık",
+      "Uzamsal hesaplama",
+      "Çip teknolojisi"
+    ],
+    "category": "tech",
+    "locale": "tr",
+    "source": "starteday Editör",
+    "sourceUrl": "https://news.qq.com/rain/a/20261202A0B7EH00",
+    "author": "starteday Editör",
+    "publishedAt": 1796312881873,
+    "readMinutes": 6,
+    "pinned": 1,
+    "body": [
+      "2 Aralık'ta ByteDance'a bağlı PICO, yeni nesil kulaklığı Space Pro'yu tanıttı ve aynı gün Çin pazarında satışa sundu. 256 GB model 15.999 yuan, çıkış fiyatıyla 13.499 yuan; 512 GB model ise 17.499 yuan, ilk satış döneminde 14.999 yuan. Fiyat düşük değil; ama asıl konuşulmaya değer yanı bu değil.",
+      "Asıl ilginç olan üç rakam: 264 gram, 10 milisaniye ve 4.000 PPI'ye yakın bir piksel yoğunluğu. Bu üç değer, VR kulaklıkların uzun süredir eleştirilen üç yönüne karşılık geliyor: ağırlık, bulantı ve bulanık görüntü.",
+      "Ağırlıktan başlayalım. Space Pro tam 264 gram. Karşılaştırmak gerekirse Meta Quest 3 515 gram, Apple Vision Pro ise yaklaşık 750 ila 800 gram. Kulaklık kullananlar bilir: ağırlık, cihazı üst üste ne kadar süre kullanabildiğinizi doğrudan belirler. PICO'nun iddiası 2 saatin üzerinde rahat kullanım; bu, benzer ürünler arasında oldukça iddialı bir sayı.",
+      "10 milisaniyeye gelelim. PICO'dan bir sözcü, çoğu kişinin dikkat etmediği bir ayrıntıyı anlattı: insan gözü dünyayı neredeyse gecikmesiz görür, oysa VR cihazında görüntü kamera yakalama, görüntüleme, ekrana aktarma ve optik merceklerden geçme zincirinden geçerek göze ulaşır. Bu zincirin 20 milisaniyeden kısa sürmesi gerekir; aksi halde beyin görüntü ile bedensel his arasındaki uyumsuzluğu fark eder ve bulantı başlar.",
+      "PICO bu yüzden dört yıl boyunca kendi PICO Luna işlemcisini geliştirdi ve söz konusu zinciri 10 milisaniyeye indirdi. Bu, kendi XR çipi ile amiral gemisi SoC'nin birlikte çalışmasının sonucu ve ürünün en temel teknik bahsi.",
+      "Üçüncü nokta ekran. Space Pro'nun tüm modelleri yeni nesil Micro-OLED panellerle geliyor; iki göz için 4K seviyesinde net görüntü ve 4.000 PPI'ye yakın piksel yoğunluğu sunuyor. Kritik bilgi açısal çözünürlük: ortalama 40 PPD, görüş alanının merkezinde 45 PPD'nin üzerinde. PPD yükseldikçe tel örgü etkisi zayıflar; yani dünyayı bir tülbentten izliyormuşçasına hissedilen taneciklilik. Bunun sayesinde yazı netliği belirgin biçimde artıyor; bu da ofis kullanımı için özellikle önemli.",
+      "Bu üç eksen çevresinde PICO kullanım senaryolarını dört gruba ayırdı: üretim, film izleme, oyun ve PCVR, bir de ofis. Bu ayrım bir şeyi gösteriyor: kulaklık, salt eğlence aracı olmaktan çıkıp yanınızda taşıdığınız büyük ekranlı bir çalışma istasyonuna dönüşüyor.",
+      "Yapay zekâ yetenekleri de uzamsal deneyimin içine yerleştirildi. Cihaz içerik üretimi, uzamsal etkileşim ve günlük işlemler için kullanılabiliyor. Nereye kadar götürebileceği gerçek deneyimle görülecek; yön belli: uzamsal hesaplama ile yapay zekâ, son iki yılda donanım üreticilerinin ortak bahsi olan bir birleşim.",
+      "Ne var ki parlak teknik özellikler, iyi bir deneyim anlamına gelmez. 264 gramın vücut üzerinde nasıl dağıldığı, 10 milisaniyenin tüm senaryoları kapsayıp kapsamadığı ve Micro-OLED'in güçlü ışık altındaki performansı ancak cihazı elinize alınca doğrulanabilir. Lansmandaki rakamlar yalnızca bir başlangıç.",
+      "Fiyat kaçınılmaz bir konu. 13.499 yuan'dan başlayan çıkış fiyatıyla, iyi donanımlı güçlü bir dizüstü bilgisayar ya da ana akım bir oyun konsolunun tüm seti alınabiliyor. Space Pro'nun bu farkı hak ettiğini kanıtlaması için yalnızca özellik tablosu yeterli değil.",
+      "Daha büyük soru ise ekosistem. VR kulaklığın deneyimi hiçbir zaman yalnızca donanıma bağlı olmadı; içerik sayısı, geliştirici desteği ve günlük kullanım sıklığı, cihazın bir köşede unutulup unutulmayacağını belirliyor. PICO'nun Çin'de ByteDance'ın içerik sistemi arkada duruyor; ama kulaklığı günlük bir cihaza dönüştürmek için gerçek anlamda çığır açan uygulamalara ihtiyaç var.",
+      "Sektör açısından bakıldığında Space Pro'nun çıkışı bir eğilimi yansıtıyor: Çinli donanım ekipleri montaj ve bütünleştirmeden temel bileşenleri kendileri geliştirmeye geçiyor. Bir çip için dört yıl beklemek tüketici elektroniğinde kısa sayılmaz; ama bu yoldan geçmek kaçınılmaz görünüyor.",
+      "Sıradan tüketici için şimdi hüküm vermek erken. Zaten daha hafif bir kulaklık bekliyorsanız Space Pro takip edilmeye değer; yalnızca meraklıysanız, ilk gerçek incelemelerin çıkmasını beklemeniz daha akıllıca.",
+      "Uzamsal hesaplama yolu daha uzun; ama bu kez en azından özellik tablosunda belirgin bir zaaflık yok. Geri kalanı zamana ve kullanıcılara kalmış."
+    ],
+    "cover": "/original/pico-space-pro-headset-cover.webp",
+    "images": [
+      "/original/pico-space-pro-headset-cover.webp",
+      "/original/pico-space-pro-headset-fig1.webp",
+      "/original/pico-space-pro-headset-fig2.webp"
+    ],
+    "imageCount": 3
+  },
+  {
+    "id": "rss-orig-meta-muse-charm-pendant-2026-12a-tr",
+    "title": "299 dolara bir yapay zekâ kolyesi: Meta, ajanını telefondan çıkarmak istiyor",
+    "summary": "Meta'nın taşınabilir yapay zekâ cihazı Muse Charm satışa çıktı: 299 dolar, 24 saat pil ömrü ve bağımsız bağlantı. Şirket yapay zekâ ajanını telefonun dışına taşımaya çalışıyor; tüketicilerin özel donanım için para ödemeye razı olup olmayacağı ise belirsiz.",
+    "tags": [
+      "Meta",
+      "Yapay zekâ donanımı",
+      "Dijital ajan",
+      "Giyilebilir teknoloji",
+      "Tüketici teknolojisi"
+    ],
+    "category": "tech",
+    "locale": "tr",
+    "source": "starteday Editör",
+    "sourceUrl": "https://k.sina.com.cn/article_2868676035_aafc85c302002094p.html",
+    "author": "starteday Editör",
+    "publishedAt": 1796312881873,
+    "readMinutes": 6,
+    "pinned": 1,
+    "body": [
+      "2 Aralık'ta Meta, taşınabilir yapay zekâ donanımı Muse Charm'ın fiyatını açıkladı: 299 dolar. ABD'de cihazı alan kullanıcılar Verizon'dan bir yıl ücretsiz 5G hizmeti alıyor; siparişler başladı, ürün 3 Aralık'ta Meta'nın fiziksel mağazalarına da girecek.",
+      "Cihaz ilk kez bu yılın Eylül ayındaki Connect etkinliğinde gösterilmişti ve konumu netti: Meta'nın Muse kişisel yapay zekâ ajanı için özel bir taşıyıcı. Avuç içi boyutunda, 2 inçlik OLED dokunmatik ekran, önde 5 megapiksel, arkada 9 megapiksel kamera, parmak izi sensörü; Wi-Fi, Bluetooth ve bağımsız 5G desteği var.",
+      "En kritik satış argümanı telefondan bağımsızlık. Muse Charm yapay zekâ görevlerini kendi başına çalıştırabiliyor: e-posta düzenleme, seyahat seçenekleri sorgulama, takvim yönetimi ve alışveriş gibi işler. Pil ömrü en fazla 24 saat. Cihazı bir telefona bağlamanız gerekmiyor; kendi başına bağlanıyor, kendi başına hesaplıyor.",
+      "Meta özellikle vurguladı: cihazın mikrofonu ve kamerası sürekli açık kalmıyor, kendiliğinden kayıt yapmıyor. Bu açıklama gerekliydi; son yıllarda yapay zekâlı giyilebilir cihazların gizlilik tartışmaları neredeyse hiç dinmedi.",
+      "Ticari tarafı daha da düşündürücü. Meta uzun süredir Facebook ve Instagram gibi platformların reklam gelirine dayanıyor; ancak bu uygulamalar Apple'ın iOS'u ve Google'ın Android'i üzerinde çalışıyor, dolayısıyla kullanıcıya ulaşım ve uygulama dağıtımı konusunda başkalarına bağımlı.",
+      "Muse yapay zekâsı ve ona eşlik eden donanım sayesinde Meta, daha bağımsız bir kullanıcı kapısı kurmak ve reklam dışındaki gelir kaynaklarını — yapay zekâ hizmeti abonelikleri ve işlem komisyonları — yoklamak istiyor. Bildirildiğine göre Muse uygulaması Eylül'deki çıkışından bu yana 10 milyon kullanıcıyı aştı; bu da donanım için potansiyel bir kullanıcı kitlesi hazırlıyor.",
+      "Hattta bazı Instagram kullanıcılarının gönderileri kaydedip Muse'a gönderdiği de aktarılıyor; böylece yapay zekâ hizmetinin kullanım sıklığı artıyor. Meta'nın görmek istediği türden bir platformlar arası alışkanlık tam olarak bu.",
+      "Ama şüpheci sesler de az değil. Daha önce Humane AI Pin faaliyetini sonlandırdı, Friend gibi yapay zekâlı giyilebilir cihazlar da geniş bir etki yaratamadı. Bu örnekler aynı soruya işaret ediyor: tüketiciler gerçekten özel bir yapay zekâ cihazına ihtiyaç duyuyor mu?",
+      "Ne de olsa telefonlar ve akıllı gözlükler yapay zekâ ajanlarının çoğu işlevini zaten yerine getiriyor. Yaklaşık 300 dolar daha ödeyerek ek bir cihaz almak için gerekçe oldukça güçlü olmalı.",
+      "Yapay zekâ kolyesinin üstünlüğü her an hazır olması ve dikkat dağıtmaması. Telefonu çıkarıp kilidi açmanıza, uygulamayı bulmanıza gerek yok; ses ya da dokunuşla uyanıyor. Bu düşük sürtünmeli etkileşim bazı durumlarda gerçekten işe yarıyor — örneğin yürürken e-postaları düzenlemek veya araba kullanmadan önce rota sorgulamak.",
+      "Ama dezavantajları da ortada: şarj edilmesi gereken bir cihaz daha, yanınızda taşımanız gereken bir eşya daha. Her şeyi telefonla hâlleden biri için bu kolaylık değil, yük.",
+      "Verizon'ın bir yıllık ücretsiz 5G'si akıllıca bir teşvik ve ilk engeli düşürüyor. Peki bir yıl sonra ne olacak? Kullanıcılar ödemeye devam mı edecek, yoksa cihazı bir çekmeceye mi koyacak? Bu sorunun yanıtı ancak gelecek yıl belli olacak.",
+      "Sektör açısından Muse Charm önemli bir deneme. Tutarsa, özel yapay zekâ donanımları ardından bir dalga gelebilir; Humane'ın yolundan giderse, sektör şu konuda daha da ikna olacak: yapay zekânın varış noktası yeni donanım değil, yazılım.",
+      "299 doların yanıtını pazar verecek."
+    ],
+    "cover": "/original/meta-muse-charm-pendant-cover.webp",
+    "images": [
+      "/original/meta-muse-charm-pendant-cover.webp",
+      "/original/meta-muse-charm-pendant-fig1.webp",
+      "/original/meta-muse-charm-pendant-fig2.webp"
+    ],
+    "imageCount": 3
+  },
+  {
+    "id": "rss-orig-electromagnetic-diffraction-neural-chip-2026-12a-tr",
+    "title": "Elektromanyetik dalgalar ışık hızında sinir ağı hesabı yapıyor: Çinli ekip dolabı bir madeni paraya indirdi",
+    "summary": "Güneydoğu Üniversitesi ekibi mikrodalga bantlı programlanabilir elektromanyetik kırınım sinir ağını duyurdu. Dalgaların metayüzey malzemesinden geçerek hesaplama yaptığı sistemde gecikme 2,05 nanosaniyeye iniyor; tüm düzen 26,5 mm × 16,8 mm boyutlarındaki bir prototip çipe sığdı. Bu, Von Neumann mimarisine yönelik bir meydan okuma.",
+    "tags": [
+      "Elektromanyetik hesaplama",
+      "Sinir ağları",
+      "Metamalzeme",
+      "Çip teknolojisi",
+      "Bilimsel atılım"
+    ],
+    "category": "science",
+    "locale": "tr",
+    "source": "starteday Editör",
+    "sourceUrl": "https://www.stdaily.com/web/gdxw/2026-12/03/content_624035.html",
+    "author": "starteday Editör",
+    "publishedAt": 1796312881873,
+    "readMinutes": 7,
+    "pinned": 1,
+    "body": [
+      "3 Aralık'ta Güneydoğu Üniversitesi Bilişim Bilimleri ve Mühendisliği Okulu, bir ilk niteliğinde teknolojiyi duyurdu: mikrodalga bantlı programlanabilir elektromanyetik kırınım sinir ağı. Verilen yanıt oldukça farklı — CPU ya da GPU ile katman katman hesaplamak yerine, bilgi taşıyan elektromanyetik dalga özel bir malzemeden ışık hızında geçiyor ve yayılırken sinir ağı hesabını doğrudan tamamlıyor.",
+      "Bunun anlamını kavramak için önce geleneksel bilgisayarın nasıl çalıştığını hatırlamak gerekiyor. Von Neumann mimarisinde veri CPU, GPU ve bellek arasında gidip geliyor; bir adım hesaplanıyor, ardından diğerine geçiliyor. Bu taşıma sürecinin kendisi bir darboğaz; özellikle yapay zekâ modelleri büyüdükçe.",
+      "Güneydoğu Üniversitesi ekibinin yaklaşımı oyunu değiştirmek: görüntü ve sinyal gibi bilgileri doğrudan elektromanyetik dalgaya yükleyip dalgayı metayüzey malzemesinin katmanlarından geçiriyorlar. Her bir birim bir kırınım kaynağı gibi davranıp dalgayı ileri taşıyor. Bilgi yayılırken hesaplama da tamamlanmış oluyor.",
+      "Araştırmacı Ma Qian bunu şöyle anlatıyor: bu, ışık hızında bir üst geçit kurmaya benziyor; bilgi beklemek için durmuyor, yol üzerinde işleniyor.",
+      "Sonuç nasıl? Hesaplama gecikmesi 2,05 nanosaniyeye kadar düşüyor. Bu sayı ne anlama geliyor: nanosaniye saniyenin milyarda biri; 2,05 nanosaniye kabaca dalganın bu mesafeyi kat etmesi için gereken süre, yani ek bir işlem yükü neredeyse yok.",
+      "Daha esnek yanı ise şu: mimari, bilgi metamalzemesinin her bir fiziksel sinir birimini bağımsız olarak programlayabiliyor; aynı donanım farklı görevler arasında geçiş yapabiliyor. Bu, özel amaçlı çiplerin sık karşılaşılan tek bir işi yapar sorununu çözüyor.",
+      "Ekip daha önce beş katmanlı, tamamen programlanabilir metayüzeyden oluşan bir elektromanyetik sinir ağı kurmuştu. Mona Lisa gibi ünlü yağlı boya portreleri ve manzara resimleri de dâhil olmak üzere dijital görüntüleri tanımada doğruluk oranı yüzde 90'ın üzerindeydi.",
+      "Daha da dikkat çekici olan mühendislik tarafı. Ekip diğer üniversitelerle birlikte, uzayda katman katman açılan kırınım yapısını yarı iletken yöntemleriyle devre biçiminde küçük bir alana eşdeğer biçimde tümleştirdi ve 26,5 mm × 16,8 mm boyutlarında bir prototip çip üretti.",
+      "Bu boyut farkı somut: geleneksel mikrodalga kırınım sinir ağlarına kıyasla yeni çip iki büyüklük sırasından fazla küçüldü; kocaman bir dolabı bir madeni paraya sığdırmak gibi.",
+      "Kullanım alanları da oldukça somut: radarın hedefleri yüksek hızda tanıması, yüksek hızlı tren istasyonlarında yüksek kapasiteli güvenlik kontrolü, robotların ve robot köpeklerin uç cihazda elektromanyetik algısal hesaplama yapması. Bu senaryoların ortak noktası şu: son derece düşük gecikme gerektiriyorlar ve hesaplama gücü ile enerji tüketimi açısından da talepleri var.",
+      "Ama Ma Qian'ın kendisi temkinli. Ona göre endüstriyel uygulamaya giden yol hâlâ uzun ve mühendislik sorunları az değil: hesaplama hassasiyetini nasıl kontrol edecekleri, tutarlılığı nasıl artıracakları ve çipin enerji tüketimini nasıl sınırlayacakları üzerinde daha fazla çalışmak gerekiyor.",
+      "Bu sözler aslında bu tür öncü araştırmaların ortak durumuna işaret ediyor: laboratuvardaki güzel rakamlar ile ürüne takılabilecek güvenilir çözüm arasında sayısız mühendislik ayrıntısı var.",
+      "Yine de Von Neumann mimarisine meydan okuma çabasının kendisi değerli. Geleneksel hesaplama mimarisi fiziksel sınırlarına yaklaştığında, başka bir yola yönelmek gerekli olabilir — bu yol şimdilik yalnızca bir prototip olsa bile.",
+      "Dolaptan madeni paraya olan bu adım büyük sayılmaz; ama yönü açık."
+    ],
+    "cover": "/original/electromagnetic-diffraction-neural-chip-cover.webp",
+    "images": [
+      "/original/electromagnetic-diffraction-neural-chip-cover.webp",
+      "/original/electromagnetic-diffraction-neural-chip-fig1.webp",
+      "/original/electromagnetic-diffraction-neural-chip-fig2.webp"
+    ],
+    "imageCount": 3
+  }
+]
