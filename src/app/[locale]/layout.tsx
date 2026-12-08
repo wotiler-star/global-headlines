@@ -50,7 +50,12 @@ export async function generateMetadata({
         // AdSense 站点所有权验证（与页面内的 adsbygoogle 脚本互为兜底，
         // 任一方式被 Google 抓到即可完成审核；两者都保留最稳）
         "google-adsense-account": "ca-pub-1157338779962312",
-        ...(process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {}),
+        // Bing 验证码必须是「编译期可见」的值：文章页等 SSG 页面在 build 时
+        // 就把 metadata 固化进 HTML，而 docker-compose 的 environment 只在运行时
+        // 生效，所以只读 process.env 会让所有预渲染页丢掉这条 meta。
+        // 验证码本身是公开静态 token（与 Google 的同等性质），这里写死默认值，
+        // 仍保留环境变量覆盖能力（换站点/换账号时无需改代码）。
+        "msvalidate.01": process.env.BING_SITE_VERIFICATION || "9A1751BD4237EA0AD18DE5A5334420F9",
         ...(process.env.BAIDU_SITE_VERIFICATION ? { "baidu-site-verification": process.env.BAIDU_SITE_VERIFICATION } : {}),
         ...(process.env.YANDEX_SITE_VERIFICATION ? { "yandex-verification": process.env.YANDEX_SITE_VERIFICATION } : {}),
       },
