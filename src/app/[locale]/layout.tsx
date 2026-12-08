@@ -47,6 +47,9 @@ export async function generateMetadata({
     verification: {
       google: "88gJuwAfrMYN7Dj6ClSV7FmUB7M67d543Nb6ejwyB9c",
       other: {
+        // AdSense 站点所有权验证（与页面内的 adsbygoogle 脚本互为兜底，
+        // 任一方式被 Google 抓到即可完成审核；两者都保留最稳）
+        "google-adsense-account": "ca-pub-1157338779962312",
         ...(process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {}),
         ...(process.env.BAIDU_SITE_VERIFICATION ? { "baidu-site-verification": process.env.BAIDU_SITE_VERIFICATION } : {}),
         ...(process.env.YANDEX_SITE_VERIFICATION ? { "yandex-verification": process.env.YANDEX_SITE_VERIFICATION } : {}),
@@ -106,6 +109,15 @@ export default async function LocaleLayout({
       <body>
         {/* GTM 容器：body 顶部最先加载，捕获全站页面浏览与事件 */}
         <GoogleTagManager />
+        {/* Google AdSense —— 官方代码逐字还原：async + crossorigin="anonymous"。
+            用原生 script 而非 next/script：afterInteractive 只在客户端注入，
+            查看源代码/爬虫抓取时看不到真实标签，会影响 AdSense 站点审核。
+            React 19 会把带 async 的 script 提升到 <head>，与官方「粘贴到 <head>」一致。 */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1157338779962312"
+          crossOrigin="anonymous"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
