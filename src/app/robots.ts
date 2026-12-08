@@ -50,7 +50,7 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     // 三个 sitemap 并列声明：
-    // - sitemap.xml：全量 URL（23 语种首页 + 全部文章）
+    // - sitemap.xml：索引页，指向 23 个 /<locale>/sitemap.xml 分片（全量 3080 URL）
     // - news-sitemap.xml：Google 新闻专用（最近 48h），route handler 实时生成
     // - image-sitemap.xml：Google 图片搜索专用（每篇文章的真实配图），route handler 实时生成
     sitemap: [
