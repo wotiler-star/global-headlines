@@ -1867,5 +1867,98 @@
         "size_kb": 155
       }
     ]
+  },
+  "game-localization-fan-dubbing": {
+    "cover": {
+      "file": "/original/game-localization-fan-dubbing-cover.webp",
+      "source": "Wikimedia Commons",
+      "commons_title": "File:Hands holding video game controller (50811892858).jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File%3AHands_holding_video_game_controller_%2850811892858%29.jpg",
+      "artist": "Vu Hoang",
+      "license": "CC BY 2.0",
+      "size_kb": 62
+    },
+    "figs": [
+      {
+        "file": "/original/game-localization-fan-dubbing-fig1.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Recording studio rack - Digitech Twin Tube GFX1 Guitar Preamp, E-mu ESI-32 32 Voice Digital Sampler, Crane Song HEDD-192 Harmonically Enhanced Digital Device, unknown mic preamp, Avalon VT-737SP (2015-04-10 by martinezdj).jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File%3ARecording_studio_rack_-_Digitech_Twin_Tube_GFX1_Guitar_Preamp%2C_E-mu_ESI-32_32_Voice_Digital_Sampler%2C_Crane_Song_HEDD-192_Harmonically_Enhanced_Digital_Device%2C_unknown_mic_preamp%2C_Avalon_VT-737SP_%282015-04-10_by_martinezdj%29.jpg",
+        "artist": "martinezdj",
+        "license": "CC0",
+        "size_kb": 143
+      },
+      {
+        "file": "/original/game-localization-fan-dubbing-fig2.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File%3ANintendo-Switch-Console-Docked-wJoyConRB.jpg",
+        "artist": "Evan-Amos",
+        "license": "Public domain",
+        "size_kb": 36
+      }
+    ]
+  },
+  "streaming-split-season-release": {
+    "cover": {
+      "file": "/original/streaming-split-season-release-cover.webp",
+      "source": "Wikimedia Commons",
+      "commons_title": "File:A flat-screen television.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File%3AA_flat-screen_television.jpg",
+      "artist": "EvanProdromou",
+      "license": "CC BY-SA 4.0",
+      "size_kb": 132
+    },
+    "figs": [
+      {
+        "file": "/original/streaming-split-season-release-fig1.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Spanish Wikipedia displayed on a Smart TV.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File%3ASpanish_Wikipedia_displayed_on_a_Smart_TV.jpg",
+        "artist": "Diego-fedora",
+        "license": "CC0",
+        "size_kb": 86
+      },
+      {
+        "file": "/original/streaming-split-season-release-fig2.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Cinema Seats I (51830912465).jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File%3ACinema_Seats_I_%2851830912465%29.jpg",
+        "artist": "Eden, Janine and Jim from New York City",
+        "license": "CC BY 2.0",
+        "size_kb": 75
+      }
+    ]
+  },
+  "bronze-exhibition-naples": {
+    "cover": {
+      "file": "/original/bronze-exhibition-naples-cover.webp",
+      "source": "Wikimedia Commons",
+      "commons_title": "File:Ancient Bronze Altar, Sanxingdui, Diorama.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File%3AAncient_Bronze_Altar%2C_Sanxingdui%2C_Diorama.jpg",
+      "artist": "Gary Todd",
+      "license": "CC0",
+      "size_kb": 93
+    },
+    "figs": [
+      {
+        "file": "/original/bronze-exhibition-naples-fig1.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Western Zhou Bronze Sigong Wine Vessel.jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File%3AWestern_Zhou_Bronze_Sigong_Wine_Vessel.jpg",
+        "artist": "Gary Lee Todd, Ph.D.",
+        "license": "CC0",
+        "size_kb": 28
+      },
+      {
+        "file": "/original/bronze-exhibition-naples-fig2.webp",
+        "source": "Wikimedia Commons",
+        "commons_title": "File:Split Archaeological Museum (10421278104).jpg",
+        "commons_page": "https://commons.wikimedia.org/wiki/File%3ASplit_Archaeological_Museum_%2810421278104%29.jpg",
+        "artist": "Carole Raddato from FRANKFURT, Germany",
+        "license": "CC BY-SA 2.0",
+        "size_kb": 93
+      }
+    ]
   }
 }
