@@ -21,6 +21,7 @@ export function GET() {
   About & citation guide: ${SITE_URL}/zh/about (and /zh-Hant/about, /en/about, /ja/about, /ko/about, /es/about, /fr/about, /pt/about, /tr/about and others)
   llms.txt: ${SITE_URL}/llms.txt
   Sitemap: ${SITE_URL}/sitemap.xml
+  Complete page list (flat urlset): ${SITE_URL}/sitemap-all.xml
   Google News sitemap: ${SITE_URL}/news-sitemap.xml
   RSS: ${SITE_URL}/rss.xml | Atom: ${SITE_URL}/atom.xml
 

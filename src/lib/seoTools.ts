@@ -221,6 +221,7 @@ ${locales.map((l) => `- [${l} 关于与引用](${SITE_URL}/${l}/about)`).join("\
 - [RSS](${SITE_URL}/rss.xml)
 - [Atom](${SITE_URL}/atom.xml)
 - [Sitemap](${SITE_URL}/sitemap.xml)
+- [完整页面清单（扁平 urlset）](${SITE_URL}/sitemap-all.xml)
 - [Google News Sitemap](${SITE_URL}/news-sitemap.xml)
 - [Image Sitemap](${SITE_URL}/image-sitemap.xml)
 
