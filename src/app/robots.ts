@@ -49,12 +49,14 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    // 三个 sitemap 并列声明：
-    // - sitemap.xml：索引页，指向 23 个 /<locale>/sitemap.xml 分片（全量 3080 URL）
+    // 四个 sitemap 并列声明：
+    // - sitemap.xml：索引页，指向 23 个 /<locale>/sitemap.xml 分片 + 扁平全量版
+    // - sitemap-all.xml：扁平 <urlset>，供 GSC 直接统计已发现网页（索引型自身永远显示 0）
     // - news-sitemap.xml：Google 新闻专用（最近 48h），route handler 实时生成
     // - image-sitemap.xml：Google 图片搜索专用（每篇文章的真实配图），route handler 实时生成
     sitemap: [
       `${SITE_URL}/sitemap.xml`,
+      `${SITE_URL}/sitemap-all.xml`,
       `${SITE_URL}/news-sitemap.xml`,
       `${SITE_URL}/image-sitemap.xml`,
     ],

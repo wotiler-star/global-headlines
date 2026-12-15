@@ -10,9 +10,11 @@ export function GET() {
   const entries = locales
     .map((l) => `<sitemap><loc>${xmlEscape(`${SITE_URL}/${l}/sitemap.xml`)}</loc></sitemap>`)
     .join("");
+  // 扁平全量 urlset：让 GSC 能直接统计已发现网页（索引型自身永远显示 0）。
+  const flat = `<sitemap><loc>${xmlEscape(`${SITE_URL}/sitemap-all.xml`)}</loc></sitemap>`;
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</sitemapindex>`;
+    `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${flat}${entries}</sitemapindex>`;
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
