@@ -121,9 +121,30 @@ ${buildEntityIndex()}`;
 
 export function buildNewsSitemap(): string {
   const cutoff = Date.now() - WINDOW_HOURS * 3600 * 1000;
-  const recent = indexableArticles()
+  const all = indexableArticles();
+  const recent = all
     .filter((a) => Number(a.publishedAt || 0) >= cutoff)
     .slice(0, MAX_URLS);
+
+  // 发稿空窗（48h 内无新稿）时降级为普通 urlset，列最近真实文章 + 真实 lastmod。
+  // 原因：空 <urlset> 会被 GSC 判「无法抓取 / 类型未知」且不会自动重试；
+  // 降级后的普通 urlset 是合法 sitemap，GSC 能识别类型并统计到网页。
+  // 刻意不把旧稿塞进 news:news 扩展——那等于谎报新闻发布时间，违反 Google News 规范。
+  // 恢复发稿后自动切回标准 news sitemap，端点与提交记录都不用改。
+  if (recent.length === 0) {
+    const fallback = all.slice(0, 50);
+    const lines = fallback
+      .map((a) => {
+        const lm = new Date(Number(a.publishedAt)).toISOString().slice(0, 10);
+        return `  <url>\n    <loc>${esc(articleUrl(a))}</loc>\n    <lastmod>${lm}</lastmod>\n  </url>`;
+      })
+      .join("\n");
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${lines}
+</urlset>
+`;
+  }
 
   const urls = recent
     .map((a) => {
