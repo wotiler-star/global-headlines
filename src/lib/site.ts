@@ -21,8 +21,20 @@ export function localePath(locale: Locale, path = "") {
   return full + query;
 }
 
+/**
+ * URL 中只允许 ASCII；tag slug 会保留中文/日文/泰文等原始字符，
+ * 直接写进 sitemap / canonical / hreflang 会让部分搜索引擎把它当无效 URL
+ * （实测 sitemap-all 有 43 条未编码 URL）。这里只把非 ASCII 字符转成 %XX，
+ * 保留已有 %XX 转义与 : / ? = & # 等 ASCII 结构字符，避免重复编码。
+ */
+export function encodeUrl(url: string): string {
+  return url.replace(/%[0-9A-Fa-f]{2}|[^\x00-\x7F]/g, (m) =>
+    /^%[0-9A-Fa-f]{2}$/.test(m) ? m : encodeURIComponent(m),
+  );
+}
+
 export function absUrl(locale: Locale, path = "") {
-  return SITE_URL + localePath(locale, path);
+  return encodeUrl(SITE_URL + localePath(locale, path));
 }
 
 // 生成 hreflang alternate 映射 + canonical，供 generateMetadata 使用。
