@@ -1,4 +1,5 @@
-import { Locale, Category, NewLocale, withEnFallback } from "./config";
+import { Locale, Category, NewLocale, NEW_LOCALES, withEnFallback } from "./config";
+import { newLocaleUi } from "./newLocaleUi";
 
 export type Dict = {
   siteName: string;
@@ -4617,8 +4618,19 @@ const dictRaw: Record<Exclude<Locale, NewLocale>, Dict> = {
   },
 };
 
-// ms/fil/vi/th/my 暂以英文 UI 回退（文章内容单独翻译）
-const dict: Record<Locale, Dict> = withEnFallback(dictRaw);
+// 7 个观察层语种不再整份回退英文：核心可见键用本地化覆盖，其余由 en 兜底。
+const dict: Record<Locale, Dict> = (() => {
+  const out = withEnFallback(dictRaw);
+  for (const l of NEW_LOCALES) {
+    const ov = newLocaleUi[l];
+    out[l] = {
+      ...out[l],
+      ...ov,
+      categories: { ...out[l].categories, ...(ov.categories || {}) },
+    };
+  }
+  return out;
+})();
 
 export function getDict(locale: Locale): Dict {
   return dict[locale];

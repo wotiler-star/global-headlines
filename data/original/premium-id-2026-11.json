@@ -19,9 +19,9 @@
     ],
     "category": "tech",
     "locale": "id",
-    "source": "starteday 原创",
+    "source": "starteday Original",
     "sourceUrl": "https://www.cnfin.com/gs-lb/detail/20261105/4491393_1.html",
-    "author": "starteday 编辑部",
+    "author": "starteday Editorial",
     "publishedAt": 1793890291423,
     "readMinutes": 6,
     "pinned": 1,
@@ -445,6 +445,117 @@
       "Saya lebih membaca studi ini sebagai demonstrasi metode. Ia tidak mencari gen panjang umur tunggal. Ia menyusun suhu, metabolit, enzim limiting, kofaktor dan homeostasis protein menjadi satu rantai yang dapat diintervensi, lalu menarik mundur pada itu dengan interferensi RNA. Lingkaran lengkap ini, dari fenomena ke mekanisme dan kembali ke intervensi, lebih berharga daripada laporan lain bahwa faktor tertentu korelasi dengan umur panjang. Ilmuwan cenderung maju lebih sedikit dengan menemukan jawaban daripada dengan belajar pertanyaan yang sebenarnya bisa diberikan uji coba.",
       "Bagi non-spesialis, pengambilan manfaat yang berguna kemungkinan bukan pakai lebih sedikit. Itu memahami bahwa stimulasi dingin bukan mistisisme. Tantangan lingkungan yang moderat memicu jalur stres dan metabolisme yang terjaga, dan jalur tersebut menyentuh penuaan dan pengendalian kualitas protein. Namun suhu, durasi, dan orang-orang bagi whom itu bekerja adalah soal studi populasi, bukan untuk menempel data cacing ke diri sendiri. Posisi jujur berada antara penolakan dan meniru. Semangat harus menunggu bukti yang ada.",
       "Cara yang benar untuk membaca koran tersebut adalah sebagai titik awal. Rantai, dari dingin hingga CAT-4 hingga BH2 hingga BH4 hingga homeostasis protein, telah digambar. Pertanyaan selanjutnya apakah itu berlaku pada mamalia, di mana jaringan yang bertindak, dan seberapa lebar jendela waktu. Garis yang bertahan dari pemeriksaan tersebut akan mengubah cara kita membicarakan dingin dan penuaan; satu yang tidak bertahan masih akan mengajarkan kita cara bertanya. Sampai saat itu, pelajaran yang lebih andal adalah bahwa ilmu penjelasan mengapa lebih lambat daripada menceritakan kita apa yang harus dilakukan."
+    ]
+  },
+  {
+    "id": "rss-orig-edge-ai-chip-2026-11-id",
+    "title": "Satu vingkungan daya standby: edge AI akhirnya bisa berjalan pada baterai",
+    "summary": "nRF71 Nordic mengumumkan pada 5 November, menempatkan Wi-Fi, Bluetooth LE, Thread dan NPU pada satu SoC. Tujuannya bukan radio lain, melainkan bahwa perangkat yang powered baterai sekarang bisa membuat keputusan secara lokal dan masih bertahun-tahun.",
+    "cover": "/original/edge-ai-chip-cover.webp",
+    "images": [
+      "/original/edge-ai-chip-cover.webp",
+      "/original/edge-ai-chip-fig1.webp",
+      "/original/edge-ai-chip-fig2.webp"
+    ],
+    "imageCount": 3,
+    "tags": [
+      "edge AI",
+      "silicon low-power",
+      "IoT",
+      "NPU",
+      "Wi-Fi"
+    ],
+    "category": "tech",
+    "locale": "id",
+    "source": "starteday Original",
+    "sourceUrl": "https://www.21ic.com/a/1015926.html",
+    "author": "starteday Editorial",
+    "publishedAt": 1793877658368,
+    "readMinutes": 6,
+    "pinned": 1,
+    "body": [
+      "Pada 5 November 2026, Nordic Semiconductor mengumumkan seri nRF71 di Oslo. Figur utama adalah daya standby hingga sepuluh kali lebih rendah daripada produk nRF70 Wi-Fi yang ada, bersamaan dengan Wi-Fi ultra-low-power, Bluetooth Low Energy, Thread dan edge AI pada satu chip.",
+      "Kombinasi ini penting karena baterai dan Wi-Fi selalu merupakan pasangan yang tidak nyaman. Wi-Fi menawarkan bandwidth dan ekosistem yang matang, tetapi biaya energi mendengarkan dan mereconnect membuat sel koin menjadi pasangan yang buruk. Mayoritas sensor therefore mundur ke Bluetooth LE dan menyerahkan data ke gateway, yang kemudian mencapai internet. Kompleksitas rantai ini dengan diamlah membatasi seberapa banyak perangkat yang ditempatkan.",
+      "Sepuluh kali lebih rendah daya standby adalah lebih tentang mengubah aritmetika penyebaran daripada hanya menghemat listrik. Saat arus rata-rata turun ke rentang di mana sel satu bertahan bertahun-tahun, tidak lagi ada alokasi budget untuk kabel, penggantian baterai atau kunjungan perawatan. Untuk sensor yang ditempel di atas pintu atau dalam rak gudang yang dalam, keputusan ini sering menentukan apakah proyek terjadi atau tidak.",
+      "Setiap blok terintegrasi keempat memiliki tugas: Wi-Fi untuk backhaul, Bluetooth LE untuk penyediaan dan wake-up, Thread untuk jaringan mesh low-power, dan NPU untuk inferensi lokal. Hingga sekarang ini biasanya berarti dua atau tiga chip plus coprocessor, dan setiap bagian tambahan menambah daya statis, jejak papan dan koordinasi firmware.",
+      "Neural processing unit Axon adalah penambahan yang paling menarik. Nordic mengklaim eksekusi model sepuluh hingga tujuh belas kali lebih cepat daripada Arm Cortex-M33 sendirian 256 MHz, memungkinkan pengenalan kata kunci, deteksi anomali dan klasifikasi citra pada daya baterai. Peningkatan kecepatan bukanlah tujuan; tujuannya adalah bahwa tugas-tugas ini tidak perlu lagi membangunkan prosesor utama atau mentransfer data mentah ke cloud. Alat kerja Neuton-nya membangun model sangat kecil dari data sendiri pengembang dan menjalankannya pada prosesor tersebut saja.",
+      "Konsekuensi arsitektural adalah perpindahan dari collect-and-upload ke judge-then-report. Dalam rantai konvensional mikrofon atau akselerometer menghasilkan aliran terus-menerus, jaringan membawa itu dan cloud menafsirkan. Dengan inferensi lokal perangkat tetap sunyi mayoritas waktu dan hanya mentransmisi ketika kejadian terdeteksi. Lebaran transmisi berarti daya lebih rendah, lalu lintas lebih rendah dan biaya cloud lebih rendah sekaligus.",
+      "Privasi dan latensi datang dengan gratis. Data suara, getaran dan gambar dapat diklasifikasi tanpa meninggalkan perangkat, yang menjaga mentah data ambigu keluar dari jaringan; dan waktu respons runtuh dari perputaran ronde menjadi inferensi tunggal. Untuk shutdown anomali atau perlindungan peralatan, puluhan milidetik bukanlah abstraksi. Sensor rumah pintar, wearable, dan monitor getaran industri semua memiliki bentuk yang sama: tugas ringan, kejadian langka, siap selamanya.",
+      "Tidak ada yang menggantikan model cloud. Tugas yang memerlukan konteks panjang, agregasi multi-perangkat, atau generasi masih berada di atasnya. Kendala sebenarnya pun sama: memori chip tunggal membatasi ukuran model, koeksistensi multi-protokol memudahkan penjadwalan, dan memasang AI di kontroler terendah memperpanjang rantai untuk pembaruan firmware dan model. Sekali hambatan daya turun sepuluh kali, masalah keras yang tersisa bergeser ke software dan operasi. Itulah di mana perubahan infrastruktur yang tenang ini sebenarnya akan dipulangkan."
+    ]
+  },
+  {
+    "id": "rss-orig-enamel-gel-2026-11-id",
+    "title": "Gel yang meminta ludah mengganti enamel, kristal per kristal",
+    "summary": "Peneliti dari University of Nottingham melaporkan di Nature Communications gel protein tanpa fluorida yang memandu kalsium dan fosfat dari ludah ke kristal berurutan baru. Pada uji coba yang mensimulasikan menyikat, menggigit, dan eksposur asam, lapisan yang diregenerasi berperilaku seperti enamel sehat — pergeseran dari melindungi permukaan menuju merekonstruksinya.",
+    "cover": "/original/enamel-gel-cover.webp",
+    "images": [
+      "/original/enamel-gel-cover.webp",
+      "/original/enamel-gel-fig1.webp",
+      "/original/enamel-gel-fig2.webp"
+    ],
+    "imageCount": 3,
+    "tags": [
+      "gigi enamel",
+      "biomaterial",
+      "epitaxial mineralisasi",
+      "kesehatan mulut",
+      "kedokteran gigi regeneratif"
+    ],
+    "category": "health",
+    "locale": "id",
+    "source": "starteday Original",
+    "sourceUrl": "https://www.sciencedaily.com/releases/2026/11/261104005059.htm",
+    "author": "starteday Editorial",
+    "publishedAt": 1793890351423,
+    "readMinutes": 6,
+    "pinned": 1,
+    "body": [
+      "[1] Kedokteran gigi telah bertahun-tahun hidup dengan ketidakseimbangan yang tidak nyaman: tulang sembuh, kulit menutup, dan jaringan keras paling dalam tubuh manusia tidak berdua. Setelah gigi selesai berkembang, sel-sel yang membangun enamel-nya sudah hilang, sehingga enamel yang hilang tetap hilang. Kerja dari University of Nottingham, dilaporkan di Nature Communications pada 5 November, tidak membalik biologi itu. Ia melampiatiinya, menggunakan material untuk melakukan scaffolding yang sel-sel tersebut pernah lakukan, dan dengan demikian ia menantang kesimpulan praktis dokter gigi harus menyerahkan kepada pasien selama bertahun-tahun.",
+      "[2] Ludah sudah mengandung kalsium dan fosfat, dan bisa menaruh kembali sedikit mineral yang hilang pada tahap demineralisasi paling awal. Itu adalah dasar jujur untuk produk remineralisasi. Namun, kuantitas yang terlibat adalah trivial dibandingkan dengan kerusakan tissue nyata: sekali erosi asab atau abrasi telah menghilang lapisan yang bermakna, ludah bisa memperlambat kerusakan lebih lanjut tetapi tidak bisa merekonstruksi arsitektur yang hilang. Varnish fluorida dan pengobatan serupa membuat enamel yang tersisa lebih tahan asam dan bisa menghentikan lesi awal yang mengkilap. Ini adalah tindakan pengelindungan, dan setiap dokter gini tahu titik di mana perlindungan berhenti dan pengisian, veneer atau korona dimulai.",
+      "[3] Kelompok Nottingham, yang berasal dari Sekolah Farmasi dan Departemen Tekkimia dan Teknik Lingkungan, membalik pertanyaan yang biasanya digunakan. Rather than delivering more mineral to the tooth, they asked how mineral ought to be arranged. Material mereka adalah gel protein yang dirancang untuk mensimulasikan fitur kunci protein matriks alami yang memandu pembentukan enamel selama perkembangan gigi. Ia tidak mengandung fluorida. Fungsi utamanya bukan untuk menyediakan blok pembangun tetapi untuk menyediakan urutan, yang ternyata adalah bagian yang lebih sulit dan lebih konsekuen dari masalah.",
+      "[4] Penerapan sengaja dijaga agar tetap dekat dengan praktik yang ada: seorang klinisi bisa melaporkan gel pada gigi seolah-olah varnish fluorida dipaparkan, tanpa peralatan baru, tanpa tahap curing dan tanpa persiapan yang rumit. Ini terlihat sebagai pilihan desain yang ringan dan sebenarnya memutuskan untuk adopsi. Menit tambahan yang ditambahkan pada temu kunjungan mengurangi kemungkinan bahwa teknik mencapai perawatan rutin, dan material laboratorium yang memerlukan alur kerja sepenuhnya baru cenderung tetap berada di laboratorium terlepas dari seberapa baik ia bekerja.",
+      "[5] Setelah diaplikasikan, gel membentuk lapisan tipis yang tahan lama yang menembus permukaan dan mengisi retakan dan celah mikroskopis. Itu menyelesaikan masalah penempelan terlebih dahulu — film yang sekadar beristirahat pada enamel akan dihilangkan oleh beberapa siklus menggigit pertama — dan kemudian menyediakan kerangka untuk pertumbuhan mineral yang diikatkan pada enamel yang ada. Lapisan ini menarik ion kalsium dan fosfat yang alami ada di ludah dan mengorganisir mereka menjadi kristal baru. Para peneliti mendeskripsikannya sebagai mineralisasi epitaksial: kristal baru tumbuh dalam selarasan dengan yang lama, sehingga material yang diregenerasi menjadi kontinu struktural dengan permukaan asli rather than sitting on top of it sebagai lapisan terpisah.",
+      "[6] Urutan lebih penting daripada penyebaran karena enamel menurunkan kerasannya dan ketahanannya dari susunan kristal yang tepat, bukan hanya dari apa yang ia terdiri dari. Menyebar partikel mineral ke atas gigi akan menghasilkan lapisan yang rapuh dengan perilaku mekanis sama sekali seperti tissue asli. Penulis utama Abshar Hasan, sarjana pasca doktor, merangkum pencapaian ini tepat dengan kata-kata ini: material mempromosikan pertumbuhan kristal terintegrasi dan teratur yang memulihkan arsitektur enamel alami yang sehat. Urutan sebelum komposisi adalah garis pemisah yang memisahkan kerja ini dari upaya remineralisasi sebelumnya.",
+      "Tim lalu menguji apakah arsitektur tersebut bertahan dalam penggunaan, mengukur perilaku mekanis bawah kondisi yang mensimulasikan menyikat, menggigit, dan terpapar makanan asam. Jaringan yang dihasilkan berperforma sebanding dengan enamel alami yang sehat, yang menyarankan lapisan yang dapat menahan beban daripada lapisan pelindung sementara. Hasil terkait yang relevan memperluas pendekatan ini ke dentin yang terpapar, jaringan lunak di bawah enamel yang memiliki saluran mikroskopis yang memindahkan sensasi panas, dingin, manis, dan asam ke arah saraf. Mempertumbuhan lapisan mineral mirip enamel di sana dapat mengurangi sensitivitas dan meningkatkan cara pengisian dan pemulihan lain mengikat ke gigi.",
+      "Penerjemahan sedang berlangsung. Profesor Alvaro Mata, yang memimpin penelitian, menekankan bahwa teknologi tersebut dirancang dengan klinisi dan pasien di pikiran: aman, cepat untuk diterapkan, skalabel, dan fleksibel cukup untuk muncul dalam beberapa format produk. Kelompok tersebut telah memulai komersialisasi melalui startup Mintech-Bio dengan tujuan produk pertama pada tahun berikutnya. Kehilangan enamel berkontribusi pada masalah gigi yang mempengaruhi hampir setengah populasi dunia, dan kesehatan mulut terkait dengan kondisi lebih luas termasuk diabetes dan penyakit kardiovaskular, sehingga memindahkan intervensi lebih awal dalam urutan ini akan memiliki dampak. Namun, bukti di sini adalah uji mekanik laboratorium daripada pengawasan pasien jangka panjang: ketahanan di bawah tantangan asam terus-menerus, variasi komposisi ludah antara individu, dan performa di seluruh rangkaian gigi tetap menjadi pertanyaan yang terbuka. Arah telah berubah; perawatan rutin belum sejalan namun."
+    ]
+  },
+  {
+    "id": "rss-orig-spatial-glasses-2026-11-id",
+    "title": "Ketika Kacamata Berhenti Menampilkan dan Mulai Memahami Ruangan",
+    "summary": "INMO Future, dirilis pada 4 November, mengemas pemetaan, anker spasial, dan komputasi mandiri dalam satu pasang kacamata. Pergeseran nyata bukan pada spek teknis: konten digital kini memiliki lokasi, dan menjadi bagian dari ruangan daripada layar.",
+    "cover": "/original/spatial-glasses-cover.webp",
+    "images": [
+      "/original/spatial-glasses-cover.webp",
+      "/original/spatial-glasses-fig1.webp",
+      "/original/spatial-glasses-fig2.webp"
+    ],
+    "imageCount": 3,
+    "tags": [
+      "spatial computing",
+      "AR glasses",
+      "SLAM",
+      "on-device AI",
+      "consumer hardware"
+    ],
+    "category": "tech",
+    "locale": "id",
+    "source": "starteday Original",
+    "sourceUrl": "https://www.cqn.com.cn/cj/content/2026-11/04/content_9179545.htm",
+    "author": "starteday Editorial",
+    "publishedAt": 1793877718368,
+    "readMinutes": 6,
+    "pinned": 1,
+    "body": [
+      "Pada 4 November 2026, INMO mengunggah kacamata AI+AR generasi keempat, INMO Future, bersama deskripsi pertama penuh tumpukan optis-komputasi InSpace-nya. Kalimat paling mengejutkan dalam materi peluncuran bukanlah angka, tetapi perubahan kategori: ini bukan perangkat yang memproyeksikan informasi di depan mata Anda, ini adalah komputer spasial yang mencoba memahami ruang tempat Anda berdiri.",
+      "Berdurahun, promosi kacamata cerdas selalu tentang tampilan. Subtitle, teleprompter, jendela video mengambang: semuanya secara esensnya adalah layar yang dipindahkan ke jembatan hidung Anda. Konten berada pada titik tetap dalam bidang pandangan Anda dan tidak memiliki hubungan dengan ruang fisik di sekeliling Anda. Ambil kacamata itu dan informasi itu menghilang; ia tidak pernah hidup di meja atau dinding.",
+      "Komputasi spasial mengubah hubungan tersebut. Perangkat pertama kali menentukan di mana Anda berada, ke mana Anda menghadapi, dan permukaan mana yang ada di depan Anda, lalu memutuskan dinding atau meja mana konten miliknya. Konten memperoleh koordinat. Ia tetap di tempat Anda tinggalkan dan masih ada saat Anda kembali. Dari menampilkan di depan mata ke hidup di ruang adalah kalimat pemasaran, tetapi menunjuk pada perubahan model interaksi yang sebenarnya.",
+      "Konsekuensi teknik pertama adalah bahwa komputasi harus meninggalkan telepon. INMO Future adalah komputer spasial mandiri: tidak ada host yang terikat, tidak ada ketergantungan handset, dibangun di sekitar chip prosesor spasial Qualcomm. Kemandirian bukan perang spek. Anchoring hanya bekerja jika lokalisasi, pemetaan dan rendering menutup loop secara lokal; perputaran ke telepon memasukkan latency tepat yang membuat objek virtual drift.",
+      "Sisi optik, headset ini mengirimkan warna penuh 1080p melalui array waveguide, mendukung disparity binokular dan menawarkan bidang pandang 36 derajat sambil tetap transparan. Tiga puluh enam derajat terlihat sederhana dihadapan headset imersif, tetapi untuk sesuatu yang Anda kenakan di luar ruang, ini adalah kompromi yang disengaja antara volume optik, drain daya dan keterimaian sepanjang hari, bukanlah atasan kemampuan.",
+      "Perception menentukan pengalaman. Pipelines yang diterbitkan menggabungkan lokalisasi dan pemetaan real-time, tracking enam derajat kebebasan, dan penutupan loop online, mengklaim penempatan tingkat sentimeter, orientasi tingkat derajat, deteksi multi-plane dalam tiga detik, dan peta spasial yang berkelanjutan. Jika disederhanakan dari bahasa rekayasa, ada satu uji yang penting: letak gelas virtual di atas meja, balikkan diri, lihat kembali, dan apakah ia tetap berada di tempat.",
+      "Desain termal terbilang sangat prominen generasi ini. Sistem pendingin aktif menjaga suhu permukaan di bawah 42 derajat Celsius under sustained load. Untuk perangkat yang ditekan di telinga, panas adalah kendala yang lebih sulit daripada komputasi mentah: setelah baterai, silikon, dan optik berbagi kerangka satu, pertanyaan bukanlah seberapa cepat ia berjalan, tetapi seberapa lama pemindaan spasial dapat tetap menyala. Speaker stereo terbuka, kendali berbasis ray, dan OS Android 14 spasial melengkapi paket, dengan aplikasi Android yang sudah ada dapat diinstal dan digunakan secara offline.",
+      "Pertanyaan terbuka sama-sama konkret. Berat sepanjang hari dan masa baterai masih terbukti belum terbukti; peta persistensi dari ruang pribadi mempertanyakan bagaimana data lingkungan disimpan dan dibagikan; dan kanvas 36 derajat masih harus membuktikan penggunaan harian. Gelombang awal antusiasme AR jarang dikalahkan di ruang demonstrasi, mereka pudar enam bulan kemudian. Apa peluncuran ini tinggalkan adalah proposisi yang dapat diuji: apakah konten digital dapat menempati posisi yang bertahan saat perangkat dimatikan? Jika ya, AR tidak perlu lagi membuktikan ia melihat lebih baik dari telepon. Ia hanya perlu membuktikan ia mengingat ruang tersebut."
     ]
   }
 ]

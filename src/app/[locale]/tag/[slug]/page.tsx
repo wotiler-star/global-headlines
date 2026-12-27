@@ -10,6 +10,8 @@ import {
   type TagEntry,
 } from "@/lib/tags";
 import { homeHref } from "@/lib/paths";
+import { isIndexableLocale } from "@/lib/localeTiers";
+import { tagDescCopy } from "@/i18n/tagUiCopy";
 import NewsCard from "@/components/NewsCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -85,7 +87,7 @@ export async function generateMetadata({
       // 仅本语种 + x-default（标签无跨语种对应版本，刻意不做 68 变体）
       languages: { [localeMeta[loc].hreflang]: url, "x-default": url },
     },
-    robots: { index: true, follow: true },
+    robots: { index: isIndexableLocale(loc), follow: true },
     openGraph: {
       title: pageTitle,
       description: kw.description,
@@ -127,7 +129,7 @@ export default async function TagPage({
   const firstDate = dates.length ? day(dates[0]) : "—";
   const latestDate = dates.length ? day(dates[dates.length - 1]) : "—";
   const sectionCount = new Set(entry.articles.map((a) => a.category)).size;
-  const entityDesc = `${entry.tag}：starteday 共 ${entry.articles.length} 篇原创报道，首次 ${firstDate}，最新 ${latestDate}，涉及 ${sectionCount} 个栏目。`;
+  const entityDesc = tagDescCopy[loc](entry.tag, entry.articles.length, firstDate, latestDate, sectionCount);
 
   return (
     <div className="container">

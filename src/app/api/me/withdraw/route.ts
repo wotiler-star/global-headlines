@@ -1,24 +1,33 @@
-import { NextResponse } from "next/server";
-import { getDb, createMessage } from "@/lib/db";
+import { NextRequest, NextResponse } from "next/server";
+import { getDb } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
+import { requestWithdrawal } from "@/lib/adEngine";
 
 export const dynamic = "force-dynamic";
 
-// POST /api/me/withdraw -> 申请提现：清零余额并通知全部管理员
-export async function POST() {
+const MIN_WITHDRAW = 100; // 最低 1 元（100 分）起提
+const MAX_PENDING = 5; // 最多 5 笔待审，防止重复申请
+
+// POST /api/me/withdraw { amount? } -> 申请提现（冻结余额，待管理员审核）
+export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "未登录" }, { status: 401 });
-  const db = getDb();
-  const row = db.prepare("SELECT balance FROM users WHERE id = ?").get(user.id) as
-    | { balance: number }
-    | undefined;
-  const balance = row?.balance ?? 0;
-  if (balance <= 0) return NextResponse.json({ error: "当前无可提现余额" }, { status: 400 });
-  db.prepare("UPDATE users SET balance = 0 WHERE id = ?").run(user.id);
-  createMessage(db, user.id, "提现申请已提交", `已申请提现 ${balance} 分，平台客服将尽快处理。`, "system");
-  const admins = db.prepare("SELECT id FROM users WHERE role = 'admin'").all() as { id: number }[];
-  for (const a of admins) {
-    createMessage(db, a.id, "提现申请待处理", `用户 ${user.username} 申请提现 ${balance} 分。`, "system");
+  let amount: number;
+  try {
+    const body = await req.json().catch(() => ({}));
+    amount = body?.amount !== undefined ? Math.floor(Number(body.amount)) : -1;
+  } catch {
+    return NextResponse.json({ error: "请求体格式错误" }, { status: 400 });
   }
-  return NextResponse.json({ ok: true, withdrawn: balance });
+  if (amount < MIN_WITHDRAW) {
+    return NextResponse.json({ error: `最低提现 ${MIN_WITHDRAW} 分` }, { status: 400 });
+  }
+  const db = getDb();
+  const pending = (db.prepare("SELECT COUNT(*) AS n FROM ad_withdrawals WHERE user_id = ? AND status = 'pending'").get(user.id) as { n: number }).n;
+  if (pending >= MAX_PENDING) {
+    return NextResponse.json({ error: "待审核提现申请过多，请等待处理" }, { status: 400 });
+  }
+  const id = requestWithdrawal(db, user.id, amount);
+  if (!id) return NextResponse.json({ error: "余额不足或金额无效" }, { status: 400 });
+  return NextResponse.json({ ok: true, id, amount, status: "pending" });
 }

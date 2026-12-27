@@ -20,10 +20,12 @@ type MeUser = {
 };
 
 type MeData = {
-  user: MeUser | null;
+  user: (MeUser & { frozenBalance?: number }) | null;
   counts: { articles: number; drafts: number; comments: number; bookmarks: number; follows: number };
   unread: number;
   ad: { impressions: number; clicks: number; revenue: number };
+  adEarnings?: { total: number; count: number; items: { id: number; kind: string; cost: number; author_share: number; article_id: string | null; created_at: number }[] };
+  withdrawals?: { id: number; amount: number; status: string; requested_at: number; handled_at: number | null; note: string }[];
   ledger: { id: number; delta: number; reason: string; ref: string | null; createdAt: number }[];
 };
 
@@ -199,9 +201,19 @@ export default function MemberPanel({ locale }: { locale: Locale }) {
   };
 
   const withdraw = async () => {
-    const r = await fetch("/api/me/withdraw", { method: "POST" });
+    const bal = me?.user?.balance ?? 0;
+    if (bal < 100) { flash("最低提现 100 分"); return; }
+    const raw = window.prompt(`可提现余额 ${bal} 分，最低 100 分。请输入提现金额（分）：`, String(bal));
+    if (!raw) return;
+    const amount = Number(raw);
+    if (!Number.isFinite(amount) || amount <= 0) { flash("金额无效"); return; }
+    const r = await fetch("/api/me/withdraw", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount: Math.floor(amount) }),
+    });
     const j = await r.json().catch(() => ({}));
-    flash(r.ok ? `✓ ${j.withdrawn}` : j.error || "failed");
+    flash(r.ok ? `✓ 已申请 ${j.amount} 分，待审核` : j.error || "failed");
     if (r.ok) {
       loadMe();
       loadMsgs();
@@ -504,6 +516,37 @@ export default function MemberPanel({ locale }: { locale: Locale }) {
             <div className="member-points-balance">{me.user?.points ?? 0}</div>
             <div className="member-muted">{d.memberPointsBalance}</div>
           </div>
+          <div className="ad-earn-summary">
+            <div className="ad-earn-item">
+              <b>{me.ad?.impressions ?? 0}</b>
+              <span>广告曝光</span>
+            </div>
+            <div className="ad-earn-item">
+              <b>{me.ad?.clicks ?? 0}</b>
+              <span>广告点击</span>
+            </div>
+            <div className="ad-earn-item">
+              <b>{me.ad?.impressions ? ((me.ad.clicks / me.ad.impressions) * 100).toFixed(2) : "0.00"}%</b>
+              <span>点击率 CTR</span>
+            </div>
+            <div className="ad-earn-item">
+              <b>{me.ad?.revenue ?? 0}</b>
+              <span>累计分成（分）</span>
+            </div>
+          </div>
+          {!!me.withdrawals?.length && (
+            <div className="ad-withdraw-list">
+              <h3 className="member-h3">提现记录</h3>
+              {me.withdrawals.map((w) => (
+                <div key={w.id} className="ad-withdraw-row">
+                  <span>{w.amount} 分</span>
+                  <span className={"wd-status wd-" + w.status}>
+                    {w.status === "pending" ? "待审核" : w.status === "approved" ? "已通过" : "已驳回"}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
           <div className="member-rules">
             <h3 className="member-h3">{d.memberPointsRules}</h3>
             <ul>

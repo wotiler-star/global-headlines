@@ -5,6 +5,7 @@ import { getArticles } from "@/data/newsSource";
 import { formatRelativeTime, type Article } from "@/data/news";
 import { getHotBoard } from "@/services/feed";
 import { buildAlternates, absUrl, SITE_URL } from "@/lib/site";
+import { INDEXABLE_LOCALES, isIndexableLocale } from "@/lib/localeTiers";
 import { SITE_KEYWORDS, categoryKeywordMeta } from "@/lib/seoKeywords";
 import SearchChips from "@/components/SearchChips";
 import HeroHead from "@/components/HeroHead";
@@ -52,7 +53,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const sp = await searchParams;
   const loc = locale as Locale;
-  const alts = buildAlternates(loc, "");
+  const alts = buildAlternates(loc, "", INDEXABLE_LOCALES);
   const d = getDict(loc);
   // cov47：分类页与首页共用模板，若无差异化元数据会被 Google 判为重复内容。
   const catKey = typeof sp.cat === "string" && isCategory(sp.cat) && sp.cat !== "recommend" && hasCategoryPage(sp.cat as Category)
@@ -68,7 +69,9 @@ export async function generateMetadata({
     title: pageTitle,
     description: pageDesc,
     keywords: catKw ? catKw.keywords : SITE_KEYWORDS[loc],
-    alternates: { canonical: alts.canonical, languages: alts.languages },
+    alternates: isIndexableLocale(loc)
+      ? { canonical: alts.canonical, languages: alts.languages }
+      : { canonical: alts.canonical },
     // OG locale：社交平台按地区/语言呈现；alternateLocale 声明全部可用语种
     openGraph: {
       title: pageTitle,

@@ -9,6 +9,7 @@ import SearchBox from "@/components/SearchBox";
 import { BrandMark, BrandWordmark } from "@/components/BrandMark";
 import { homeHref } from "@/lib/paths";
 import { buildAlternates, absUrl, SITE_URL } from "@/lib/site";
+import { INDEXABLE_LOCALES, isIndexableLocale } from "@/lib/localeTiers";
 import { FAQ } from "@/i18n/faq";
 import { BRAND_NAME } from "@/lib/brand";
 import Link from "next/link";
@@ -29,14 +30,16 @@ export async function generateMetadata({
   const loc: Locale = isLocale(locale) ? locale : "zh";
   const d = getDict(loc);
   const q = (sp.q || "").trim();
-  const alts = buildAlternates(loc, "/search");
+  const alts = buildAlternates(loc, "/search", INDEXABLE_LOCALES);
   if (!q) {
     // 落地页：可索引 + 完整 hreflang 集群 + 本地化描述（与首页区分）
     return {
       title: d.searchResults,
       description: FAQ[loc].landingDesc,
-      alternates: { canonical: alts.canonical, languages: alts.languages },
-      robots: { index: true, follow: true },
+      alternates: isIndexableLocale(loc)
+        ? { canonical: alts.canonical, languages: alts.languages }
+        : { canonical: alts.canonical },
+      robots: { index: isIndexableLocale(loc), follow: true },
     };
   }
   // 结果页：不索引，canonical 收敛到 bare /search（避免每个 ?q= 产生软 404/重复），

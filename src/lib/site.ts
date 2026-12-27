@@ -61,9 +61,13 @@ export function buildAlternates(locale: Locale, path = "", includeLocales?: read
 // 原因：站点 4000+ URL，若每条都带 ~60 个地区变体，sitemap 会从 4.6MB 膨胀到
 // ~30MB，浪费抓取预算。地区级 hreflang 已在每个页面 <head> 里完整声明（Google 的
 // 首选位置），sitemap 只承担 URL 发现与基础语言映射，二者不冲突。
-export function buildSitemapAlternates(locale: Locale, path = "") {
+export function buildSitemapAlternates(
+  locale: Locale,
+  path = "",
+  includeLocales?: readonly Locale[]
+) {
   const languages: Record<string, string> = {};
-  for (const l of locales) languages[localeMeta[l].hreflang] = absUrl(l, path);
+  for (const l of includeLocales ?? locales) languages[localeMeta[l].hreflang] = absUrl(l, path);
   languages["x-default"] = absUrl(defaultLocale, path);
   return { canonical: absUrl(locale, path), languages };
 }

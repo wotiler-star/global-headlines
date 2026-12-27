@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { SdButton } from "./ui";
+import { isLocale, type Locale } from "@/i18n/config";
+import { articleUiCopy } from "@/i18n/articleUiCopy";
 
 const KEY = "gh_read_size";
 const SIZES = ["s", "m", "l"] as const;
@@ -8,6 +11,10 @@ type Size = (typeof SIZES)[number];
 
 // 正文字号调节：切换 <html data-reading>，CSS 分级缩放 .article-body。
 export default function ReadingSize() {
+  const pathname = usePathname() || "/";
+  const seg = pathname.split("/")[1] || "zh";
+  const loc = (isLocale(seg) ? seg : "zh") as Locale;
+  const ui = articleUiCopy[loc];
   const [size, setSize] = useState<Size>("m");
   useEffect(() => {
     try {
@@ -22,7 +29,7 @@ export default function ReadingSize() {
     } catch {}
   }, [size]);
   return (
-    <div className="read-size" role="group" aria-label="正文字号">
+    <div className="read-size" role="group" aria-label={ui.readSize}>
       <span className="rs-label">Aa</span>
       {SIZES.map((s) => (
         <SdButton
@@ -31,7 +38,7 @@ export default function ReadingSize() {
           variant={size === s ? "primary" : "dim"}
           onClick={() => setSize(s)}
           aria-pressed={size === s}
-          aria-label={"字号 " + (s === "s" ? "小" : s === "l" ? "大" : "标准")}
+          aria-label={s === "s" ? ui.sizeS : s === "l" ? ui.sizeL : ui.sizeM}
         >
           {s === "s" ? "A-" : s === "l" ? "A+" : "A"}
         </SdButton>

@@ -5,6 +5,7 @@ import { isLocale, Locale, locales, ogLocale, withEnFallback, type NewLocale } f
 import { citeCopy } from "@/i18n/citePage";
 import { faqCopy } from "@/i18n/faqQuestions";
 import { absUrl, buildAlternates, SITE_URL } from "@/lib/site";
+import { INDEXABLE_LOCALES, isIndexableLocale } from "@/lib/localeTiers";
 import CiteCopyButton from "@/components/CiteCopyButton";
 
 // /[locale]/about —— 可引用资产页（linkable asset）。
@@ -26,12 +27,14 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const loc = locale as Locale;
   const c = citeCopy[loc];
-  const alts = buildAlternates(loc, "/about");
+  const alts = buildAlternates(loc, "/about", INDEXABLE_LOCALES);
   return {
     // 词典 title 已含品牌名，layout 有 title.template；absolute 避免重复拼接
     title: { absolute: c.title },
     description: c.desc,
-    alternates: { canonical: alts.canonical, languages: alts.languages },
+    alternates: isIndexableLocale(loc)
+      ? { canonical: alts.canonical, languages: alts.languages }
+      : { canonical: alts.canonical },
     openGraph: {
       title: c.title,
       description: c.desc,
@@ -48,7 +51,7 @@ export async function generateMetadata({
       description: c.desc,
       images: ["/brand/og-cover.png"],
     },
-    robots: { index: true, follow: true },
+    robots: { index: isIndexableLocale(loc), follow: true },
   };
 }
 
@@ -156,21 +159,8 @@ export default async function AboutPage({
           availableLanguage: locales,
         },
       },
-      // GEO：把「网站是什么 / 能不能转载 / 图片怎么署名」写成可被引擎摘取的问答。
-      // 答案与本页可见 FAQ 区块同源，逐字一致。
-      {
-        "@type": "FAQPage",
-        "@id": `${canonical}#faq`,
-        url: `${canonical}#faq`,
-        name: fq.title,
-        inLanguage: ogLocale[loc].replace("_", "-"),
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        mainEntity: faq.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: { "@type": "Answer", text: item.a },
-        })),
-      },
+      // FAQPage 富媒体结果已于 2026-05-07 弃用，移除冗余 schema；
+      // 可见 FAQ 区块仍保留，供读者与多部分查询评估使用。
     ],
   };
 

@@ -1,4 +1,4 @@
-import { locales } from "@/i18n/config";
+import { INDEXABLE_LOCALES } from "@/lib/localeTiers";
 import { SITE_URL } from "@/lib/site";
 import { xmlEscape } from "@/lib/sitemapData";
 
@@ -7,7 +7,7 @@ import { xmlEscape } from "@/lib/sitemapData";
 export const dynamic = "force-static";
 
 export function GET() {
-  const entries = locales
+  const entries = INDEXABLE_LOCALES
     .map((l) => `<sitemap><loc>${xmlEscape(`${SITE_URL}/${l}/sitemap.xml`)}</loc></sitemap>`)
     .join("");
   // 扁平全量 urlset：让 GSC 能直接统计已发现网页（索引型自身永远显示 0）。

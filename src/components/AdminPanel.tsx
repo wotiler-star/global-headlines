@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
+import AdAdminPanel from "./AdAdminPanel";
 
 type Stats = {
   users: number;
@@ -49,7 +50,7 @@ type UsrRow = {
   comments: number;
 };
 
-type Tab = "overview" | "pending" | "articles" | "comments" | "users";
+type Tab = "overview" | "pending" | "articles" | "comments" | "users" | "ads";
 
 export default function AdminPanel({ locale, username }: { locale: Locale; username: string }) {
   const d = getDict(locale);
@@ -179,6 +180,7 @@ export default function AdminPanel({ locale, username }: { locale: Locale; usern
     { k: "articles" as Tab, label: d.adminArticles },
     { k: "comments" as Tab, label: d.adminComments },
     { k: "users" as Tab, label: d.adminUsers },
+    { k: "ads" as Tab, label: "广告变现" },
   ];
 
   return (
@@ -404,6 +406,8 @@ export default function AdminPanel({ locale, username }: { locale: Locale; usern
           </table>
         </div>
       )}
+
+      {tab === "ads" && <AdAdminPanel />}
     </div>
   );
 }

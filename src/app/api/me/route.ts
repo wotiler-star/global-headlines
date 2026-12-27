@@ -9,6 +9,7 @@ import {
   updateUserProfile,
   getUserById,
 } from "@/lib/db";
+import { getAuthorAdEarnings } from "@/lib/adEngine";
 import { getCurrentUser } from "@/lib/auth";
 import { isCategory } from "@/i18n/config";
 
@@ -22,8 +23,8 @@ export async function GET() {
   const full = getUserById(db, user.id);
   // getUserById 不含迁移新增列，单独查积分/余额/资料
   const extra = db
-    .prepare("SELECT points, balance, avatar, bio FROM users WHERE id = ?")
-    .get(user.id) as { points: number; balance: number; avatar: string | null; bio: string | null } | undefined;
+    .prepare("SELECT points, balance, frozen_balance, avatar, bio FROM users WHERE id = ?")
+    .get(user.id) as { points: number; balance: number; frozen_balance: number; avatar: string | null; bio: string | null } | undefined;
   const mine = queryArticles(db, { ownerId: user.id, includeDeleted: true, includeDrafts: true, limit: 100 });
   const counts = {
     articles: mine.filter((a) => !(a as { deleted?: number }).deleted).length,
@@ -43,6 +44,7 @@ export async function GET() {
           created_at: full.created_at,
           points: extra ? extra.points : getPoints(db, user.id),
           balance: extra ? extra.balance : 0,
+          frozenBalance: extra ? extra.frozen_balance : 0,
           avatar: extra ? extra.avatar : null,
           bio: extra ? extra.bio : null,
         }
@@ -50,6 +52,10 @@ export async function GET() {
     counts,
     unread: unreadMessageCount(db, user.id),
     ad: getAdStats(db, user.id),
+    adEarnings: getAuthorAdEarnings(db, user.id, 30),
+    withdrawals: db.prepare(
+      "SELECT id, amount, status, requested_at, handled_at, note FROM ad_withdrawals WHERE user_id = ? ORDER BY id DESC LIMIT 10"
+    ).all(user.id),
     ledger: getPointLedger(db, user.id, 30).map((r) => ({
       id: r.id,
       delta: r.delta,

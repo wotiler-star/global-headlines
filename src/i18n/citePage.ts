@@ -2,7 +2,8 @@
 // 独立模块，不并入庞大的 dictionaries.ts：避免为新增页面改动 8 份大字典、
 // 触发所有 Record<Locale> 结构的连锁补全要求。
 // 语种清单仍以 config.ts 的 locales 为单一真相源，这里用 Record<Locale, ...> 强制补全。
-import { withEnFallback, type Locale, type NewLocale } from "./config";
+import { locales, withEnFallback, type Locale, type NewLocale } from "./config";
+import { citeTruth } from "./citeCompliance";
 
 export type CiteCopy = {
   title: string;
@@ -660,4 +661,22 @@ const citeCopyRaw: Record<Exclude<Locale, NewLocale>, CiteCopy> = {
   },
 };
 
-export const citeCopy = withEnFallback(citeCopyRaw);
+// 合规覆盖：用可验证的如实表述替换各语种原有的「每日三题 / 不是翻译 / 例子角度都不同 / 邮件联系」。
+export const citeCopy: Record<Locale, CiteCopy> = (() => {
+  const out = withEnFallback(citeCopyRaw);
+  for (const l of locales) {
+    const t = citeTruth[l];
+    const base = out[l];
+    out[l] = {
+      ...base,
+      lead: t.lead,
+      sections: {
+        ...base.sections,
+        whatBody: [t.what0, t.what1, base.sections.whatBody[2]],
+        contactBody: t.contact,
+      },
+      facts: base.facts.map((f, i) => (i === 1 ? { ...f, value: t.cadence } : f)),
+    };
+  }
+  return out;
+})();

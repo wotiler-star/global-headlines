@@ -149,6 +149,67 @@ function initSchema(db: DatabaseSync) {
     );
     CREATE UNIQUE INDEX IF NOT EXISTS idx_article_views_uniq ON article_views(article_id, viewer_key);
     CREATE INDEX IF NOT EXISTS idx_article_views_id ON article_views(article_id);
+
+    -- 广告变现系统：活动 / 素材 / 投放流水 / 提现单
+    CREATE TABLE IF NOT EXISTS ad_campaigns (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      advertiser TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'draft',
+      billing TEXT NOT NULL DEFAULT 'cpm',
+      rate INTEGER NOT NULL DEFAULT 1000,
+      budget INTEGER NOT NULL DEFAULT 0,
+      spent INTEGER NOT NULL DEFAULT 0,
+      daily_budget INTEGER NOT NULL DEFAULT 0,
+      target_locales TEXT NOT NULL DEFAULT '[]',
+      target_categories TEXT NOT NULL DEFAULT '[]',
+      weight INTEGER NOT NULL DEFAULT 1,
+      start_at INTEGER NOT NULL DEFAULT 0,
+      end_at INTEGER NOT NULL DEFAULT 0,
+      created_at INTEGER NOT NULL,
+      updated_at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_ad_campaigns_status ON ad_campaigns(status);
+    CREATE TABLE IF NOT EXISTS ad_creatives (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      campaign_id INTEGER NOT NULL,
+      title TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      image_url TEXT,
+      target_url TEXT NOT NULL,
+      cta_text TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'active',
+      created_at INTEGER NOT NULL,
+      FOREIGN KEY(campaign_id) REFERENCES ad_campaigns(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_ad_creatives_campaign ON ad_creatives(campaign_id, status);
+    CREATE TABLE IF NOT EXISTS ad_deliveries (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      campaign_id INTEGER NOT NULL,
+      creative_id INTEGER NOT NULL,
+      article_id TEXT,
+      author_id INTEGER,
+      viewer_key TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      cost INTEGER NOT NULL DEFAULT 0,
+      author_share INTEGER NOT NULL DEFAULT 0,
+      created_at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_ad_deliv_campaign_day ON ad_deliveries(campaign_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_ad_deliv_viewer ON ad_deliveries(viewer_key, kind, created_at);
+    CREATE INDEX IF NOT EXISTS idx_ad_deliv_author ON ad_deliveries(author_id, created_at);
+    CREATE TABLE IF NOT EXISTS ad_withdrawals (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      amount INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      requested_at INTEGER NOT NULL,
+      handled_at INTEGER,
+      handled_by INTEGER,
+      note TEXT NOT NULL DEFAULT '',
+      FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_ad_withdrawals_status ON ad_withdrawals(status, requested_at);
   `);
   migrate(db);
 }
@@ -174,6 +235,7 @@ function migrate(db: DatabaseSync) {
     "ALTER TABLE articles ADD COLUMN updated_at INTEGER",
     "ALTER TABLE articles ADD COLUMN word_count INTEGER NOT NULL DEFAULT 0",
     "ALTER TABLE users ADD COLUMN last_login_at INTEGER",
+    "ALTER TABLE users ADD COLUMN frozen_balance INTEGER NOT NULL DEFAULT 0",
   ];
   for (const sql of alters) {
     try {

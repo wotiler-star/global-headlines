@@ -2,6 +2,7 @@ import { isLocale, Locale, locales, categories, isCategory, Category, ogLocale, 
 import { getDict } from "@/i18n/dictionaries";
 import { getArticles } from "@/data/newsSource";
 import { absUrl, buildAlternates } from "@/lib/site";
+import { INDEXABLE_LOCALES, isIndexableLocale } from "@/lib/localeTiers";
 import { categoryKeywordMeta } from "@/lib/seoKeywords";
 import { homeHref, categoryHref } from "@/lib/paths";
 import NewsCard from "@/components/NewsCard";
@@ -43,12 +44,14 @@ export async function generateMetadata({
   const kw = categoryKeywordMeta(loc, c);
   const pageTitle = kw.title;
   const pageDesc = kw.description;
-  const alts = buildAlternates(loc, `/category/${c}`);
+  const alts = buildAlternates(loc, `/category/${c}`, INDEXABLE_LOCALES);
   return {
     title: pageTitle,
     description: pageDesc,
     keywords: kw.keywords,
-    alternates: { canonical: alts.canonical, languages: alts.languages },
+    alternates: isIndexableLocale(loc)
+      ? { canonical: alts.canonical, languages: alts.languages }
+      : { canonical: alts.canonical },
     openGraph: {
       title: pageTitle,
       description: pageDesc,

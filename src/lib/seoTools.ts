@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { locales, NEW_LOCALES } from "@/i18n/config";
+import { CORE_LOCALES, INDEXABLE_LOCALES, isIndexableLocale } from "@/lib/localeTiers";
 import { articleBaseId } from "@/lib/site";
 import { buildTagIndex, indexableTags, loadTagSourceArticles } from "@/lib/tags";
 import { loadTopics, topicHref } from "@/lib/topics";
@@ -71,6 +72,8 @@ function indexableArticles(): Article[] {
       .map((a) => [articleBaseId(a.id as string), a])
   );
   return all.filter((a) => {
+    // 观察暂停层 noindex，不进任何机器可读清单 / sitemap
+    if (!isIndexableLocale(a.locale as string)) return false;
     if (!a.id?.startsWith("rss-orig-") || !(NEW_LOCALES as readonly string[]).includes(a.locale as string)) return true;
     const enA = en.get(articleBaseId(a.id));
     return !(enA && enA.title === a.title && enA.summary === a.summary);
@@ -79,31 +82,33 @@ function indexableArticles(): Article[] {
 
 // GEO：把「能被 AI 引擎直接摘取并引用」的站点事实写成固定段落，
 // llms.txt 与 llms-full.txt 共用，避免两处口径漂移。
-const SITE_FACTS = `- 名称：starteday（23 语种统一，不翻译）；规范域：${SITE_URL}
-- 语种：zh/zh-Hant/en/ja/ko/es/fr/de/it/pt/tr/ru/uk/ar/hi/id/ms/fil/vi/th/my/bn/ur 共 23 个独立 URL（zh=简体中文、zh-Hant=繁體中文）；全部语种均为真实译文，无英文复读页，无 noindex 页面
-- 内容：简体中文、繁體中文、英语、日语、韩语、西班牙语、法语、葡萄牙语、土耳其语、德语、意大利语、乌克兰语、阿拉伯语、印地语、印尼语 16 个主语种各 58 篇；马来语、菲律宾语、越南语、泰语、缅甸语、孟加拉语、乌尔都语 7 个语种各 32 篇；均为独立撰写，不是机器翻译或摘要
-- 原创性：正文保留可追溯的原始报道链接，但重写结构、补充背景与观点；文章页以 NewsArticle 结构化数据标注 citation / isBasedOn
-- 配图：每篇 3 张 Wikimedia Commons 真实照片，许可为 CC BY / CC BY-SA / CC0 / 公有领域，文内逐张列出作者与许可；不使用 AI 生成图片
+const SITE_FACTS = `- 名称：starteday（品牌名不翻译）；规范域：${SITE_URL}
+- 语种：16 个可索引语种（zh/zh-Hant/en/ja/ko/es/fr/de/it/pt/tr/ru/uk/ar/hi/id）；马来语、菲律宾语、越南语、泰语、缅甸语、孟加拉语、乌尔都语 7 个观察语种页面可访问但标记 noindex，不纳入 sitemap 与 hreflang
+- 内容：以可追溯原始报道为基础，做事实核对、结构化重写与多语种本地化改写；核心语种持续补充本地案例、本地来源与适用边界
+- 结构化数据：文章页以 NewsArticle 标注 citation / isBasedOn，并提供 BreadcrumbList 与 ItemList
+- 配图：每篇配真实照片，许可为 CC BY / CC BY-SA / CC0 / 公有领域，文内逐张列出作者与许可；不使用 AI 生成图片
 - 引用格式：starteday. (年份). 文章标题. starteday. ${SITE_URL}/<语种>/article/<文章 id>
-- 使用许可：非商业引用与摘录欢迎，须注明来源与原文链接；整篇转载或商业使用请先联系编辑部
+- 使用许可：非商业引用与摘录欢迎，须注明来源与原文链接；整篇转载或商业使用请先通过站内消息联系编辑部
 - 内容边界：选题避开政治、军事、宗教、种族与儿童相关议题
-- 纠错与授权：事实错误、署名遗漏或授权请求见各语种「关于与引用」页的联系与纠错一节`;
+- 更新与真实性：按批次发布，publishedAt 与 lastmod 均为真实时间，不伪造日期或冒充每日更新`;
 
 // GEO 实体索引：以「主题实体」为主（稳定 slug × 23 语种，完整 hreflang 按真实译本声明），
 // 标签实体为辅（与 sitemap / generateStaticParams 同一判定，slug 不会漂移成死链）。
 function buildEntityIndex(): string {
   const lines: string[] = [];
   for (const t of loadTopics()) {
+    const present = (CORE_LOCALES as readonly string[]).filter((l) => !!t.articles[l as keyof typeof t.articles]);
+    if (!present.length) continue;
     const day = t.publishedAt ? new Date(t.publishedAt).toISOString().slice(0, 10) : "—";
     lines.push(
-      `- [${t.slug}](${SITE_URL}${topicHref(locales[0], t.slug)}): ${t.count} 个语种版本 · ${day} · ${t.category} · 主题实体档案`,
+      `- [${t.slug}](${SITE_URL}${topicHref("zh", t.slug)}): ${present.length} 个核心语种版本 · ${day} · ${t.category} · 主题实体档案`,
     );
   }
-  for (const l of locales) {
+  for (const l of INDEXABLE_LOCALES) {
     const idx = buildTagIndex(loadTagSourceArticles(l));
     for (const e of indexableTags(idx).slice(0, 3)) {
       lines.push(
-        `- [${l} · #${flat(e.tag)}](${SITE_URL}/${l}/tag/${encodeURIComponent(e.slug)}): ${e.articles.length} 篇原创报道 · 标签实体档案`,
+        `- [${l} · #${flat(e.tag)}](${SITE_URL}/${l}/tag/${encodeURIComponent(e.slug)}): ${e.articles.length} 篇报道 · 标签实体档案`,
       );
     }
   }
@@ -190,9 +195,13 @@ export function buildImageSitemap(): string {
     </image:image>`;
         })
         .join("\n");
+      const ts = Number(a.publishedAt || 0);
+      const lm = ts > 0 && !Number.isNaN(new Date(ts).getTime())
+        ? new Date(ts).toISOString().slice(0, 10)
+        : "";
       return `  <url>
     <loc>${esc(articleUrl(a))}</loc>
-${imageTags}
+${lm ? `    <lastmod>${lm}</lastmod>\n` : ""}${imageTags}
   </url>`;
     })
     .filter(Boolean)
@@ -206,7 +215,7 @@ ${urls}
 }
 
 export function buildLlmsTxt(): string {
-  const homeLinks = locales
+  const homeLinks = INDEXABLE_LOCALES
     .map((l) => `- [${l} 首页](${SITE_URL}/${l}): starteday ${l} 语首页`)
     .join("\n");
   // GEO：llms.txt 是给 AI 引擎的可引用索引，必须用 indexableArticles() 排除
@@ -219,7 +228,7 @@ export function buildLlmsTxt(): string {
 
   return `# ${SITE_NAME}
 
-> starteday 是一个覆盖 23 个语种（简繁中文、英、日、韩、西、法、德、意、葡、土、俄、乌、阿、印地、印尼、马来、菲律宾、越南、泰、缅甸、孟加拉、乌尔都）的原创科技与科学资讯站。所有文章为独立撰写的真实译文原创稿件，无机器翻译或英文复读页，配图来自 Wikimedia Commons 并在文内标注作者与许可。
+> starteday 是一个覆盖 16 个可索引语种的原创科技与科学资讯站（另有 7 个观察语种页面可访问但 noindex）。内容以可追溯原始报道为基础做事实核对、结构化重写与多语种本地化改写，配图来自 Wikimedia Commons 并在文内标注作者与许可。
 
 ## 站点事实（可直接引用）
 
@@ -233,7 +242,7 @@ ${homeLinks}
 
 引用、转载或用于研究时，请先阅读各语种的关于页：其中给出规范引用格式、图片许可与署名政策、纠错渠道，是稳定的可引用入口。
 
-${locales.map((l) => `- [${l} 关于与引用](${SITE_URL}/${l}/about)`).join("\n")}
+${INDEXABLE_LOCALES.map((l) => `- [${l} 关于与引用](${SITE_URL}/${l}/about)`).join("\n")}
 
 ## 机器可读入口
 
@@ -261,7 +270,7 @@ export function buildLlmsFullTxt(): string {
   // 英文复读页。这类页在文章页已输出 noindex，若进 llms-full.txt，AI 引擎会把
   // 224+ 篇重复正文误算成独立来源，损害「原创多语种」实体信号。
   const all = indexableArticles();
-  const groups = locales
+  const groups = INDEXABLE_LOCALES
     .map((l) => {
       const rows = all.filter((a) => a.locale === l);
       const lines = rows

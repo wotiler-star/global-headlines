@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDict } from "@/i18n/dictionaries";
 import { absUrl, SITE_URL } from "@/lib/site";
 import { SITE_KEYWORDS } from "@/lib/seoKeywords";
+import { isIndexableLocale } from "@/lib/localeTiers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BottomNav from "@/components/BottomNav";
@@ -41,6 +42,14 @@ export async function generateMetadata({
     title: { default: d.homeTitle, template: `%s · ${d.siteName}` },
     description: d.homeDesc,
     keywords: SITE_KEYWORDS[loc],
+    // 观察暂停层全站 noindex（页面仍可正常访问，语言切换器不受影响）。
+    robots: {
+      index: isIndexableLocale(loc),
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
     manifest: "/manifest.webmanifest",
     // 站点所有权验证：Google 已固定；Bing / 百度 / Yandex 由环境变量注入，
     // 拿到各站长平台的验证码后只需在 docker compose 环境里加变量，无需改代码。

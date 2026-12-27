@@ -6,6 +6,9 @@ import { formatRelativeTime } from "@/data/news";
 import { absUrl, buildArticleAlternates, SITE_URL, articleBaseId } from "@/lib/site";
 import { articleVersionMap } from "@/lib/articleVersions";
 import { isEnglishClone } from "@/lib/translationSeo";
+import { CORE_LOCALES, filterIndexableVersions, isIndexableLocale } from "@/lib/localeTiers";
+import { topicCopy } from "@/i18n/topicCopy";
+import { articleUiCopy } from "@/i18n/articleUiCopy";
 import { ogImageFor } from "@/lib/og";
 import { displayTitle, displayDescription } from "@/lib/serpDisplay";
 import { IMAGE_CREDITS } from "@/lib/imageCredits";
@@ -77,10 +80,9 @@ export async function generateMetadata({
   // 未翻译的克隆语种文章（英文复读）不进索引：与英文版逐字比对判定。
   // 译文补齐后标题/摘要变化，自动恢复 index，无需改代码。
   const enForSeo = await getArticle("en" as Locale, `${articleBaseId(id)}-en`);
-  const noindex = isEnglishClone(article, enForSeo);
-  // hreflang 只声明真实存在、且应被索引的语种版本（22 语种分批补齐，旧版无条件
-  // 声明全部语种，导致约 1/3 alternate 指向 404 或 noindex 页）。
-  const versions = articleVersionMap(id);
+  const noindex = isEnglishClone(article, enForSeo) || !isIndexableLocale(loc);
+  // hreflang 只声明真实存在、且应被索引的语种版本（观察暂停层 noindex，不得出现在 alternate 中）。
+  const versions = filterIndexableVersions(articleVersionMap(id));
   const alts = buildArticleAlternates(loc, id, versions);
   const url = absUrl(loc, `/article/${id}`);
   const iso = new Date(article.publishedAt).toISOString();
@@ -143,6 +145,7 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const d = getDict(loc);
+  const ui = articleUiCopy[loc];
   const og = ogImageFor(article.cover || (article.images || [])[0], article.title);
   const related = await getRelated(loc, article);
   // cov63 内链优化：文章页需要 (a) 标签静态页 slug 索引 (b) 同栏目文章列表。
@@ -174,7 +177,7 @@ export default async function ArticlePage({
   const readMin = Math.max(1, Math.round(cjk ? bodyChars / 400 : bodyChars / 1000));
   // 可见语言链接与 head 的 hreflang 共用同一份「真实存在的版本」映射，零 404。
   // 数据文件缺失导致映射为空时退回 BROWSE（链同栏目静态页），不制造死链。
-  const versions = articleVersionMap(article.id);
+  const versions = filterIndexableVersions(articleVersionMap(article.id));
   const isMultilingual = versions.size > 0;
   // 实体中心内链：把原创稿链到「主题实体档案页」（8 语种稳定 entity carrier，
   // 含 CollectionPage + Thing）。仅当主题真实存在时才渲染，零死链。
@@ -279,7 +282,7 @@ export default async function ArticlePage({
                   "@id": `${absUrl(loc, `/article/${id}`)}#image${i + 1}`,
                   url,
                   contentUrl: url,
-                  caption: `${article.title} · 配图 ${i + 1}`,
+                  caption: `${article.title} · ${ui.figure(i + 1)}`,
                 };
                 if (credit) {
                   node.creator = { "@type": "Person", name: credit.artist };
@@ -365,13 +368,13 @@ export default async function ArticlePage({
             )}
           </div>
           {article.media !== "video" && (
-            <div className="art-caption">SOURCE · {article.source}</div>
+            <div className="art-caption">{ui.source} · {article.source}</div>
           )}
           <div className="art-lead" id="claim">
-            <div className="al-label">LEAD · 导读</div>
+            <div className="al-label">{ui.lead}</div>
             <p>{article.summary}</p>
           </div>
-          <AdSlot articleId={article.id} />
+          <AdSlot articleId={article.id} locale={locale} category={article.category} />
           <div className="article-body">
             {article.body.map((p, i) => (
               <Fragment key={i}>
@@ -381,7 +384,7 @@ export default async function ArticlePage({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={figMap.get(i)!.src}
-                      alt={article.title + " 配图 " + figMap.get(i)!.no}
+                      alt={`${article.title} ${ui.figure(figMap.get(i)!.no)}`}
                       width={1200}
                       height={800}
                       loading="lazy"
@@ -398,10 +401,10 @@ export default async function ArticlePage({
               </Fragment>
             ))}
           </div>
-          <WaveformDivider paragraphs={article.body.length} minutes={readMin} />
+          <WaveformDivider paragraphs={article.body.length} minutes={readMin} locale={loc} />
           {(article.images || []).some((p) => IMAGE_CREDITS[p]) && (
-            <section className="art-image-credits" aria-label="图片来源">
-              <div className="aic-label">IMAGE CREDITS · 图片来源</div>
+            <section className="art-image-credits" aria-label={ui.imageCredits}>
+              <div className="aic-label">{ui.imageCredits}</div>
               <ul>
                 {(article.images || []).filter((p) => IMAGE_CREDITS[p]).map((p) => (
                   <li key={p}>
@@ -419,7 +422,7 @@ export default async function ArticlePage({
               同时声明非背书；Commons 署名链接仍为 follow（CC 署名要求）。 */}
           {article.sourceUrl && /^https?:\/\//i.test(article.sourceUrl) && (
             <p className="art-source-link">
-              <span>Original reporting / 原始报道：</span>
+              <span>{ui.originalReporting}: </span>
               <a
                 href={article.sourceUrl}
                 target="_blank"
@@ -445,13 +448,11 @@ export default async function ArticlePage({
           </div>
           {/* 实体中心内链：原创稿 → 主题实体档案页（CollectionPage+Thing），
               强化主题聚类与实体权威，同时利好传统 SEO 与 GEO；主题不存在则不渲染。 */}
-          {topicEntry && (
+          {topicEntry && (CORE_LOCALES as readonly Locale[]).includes(loc) && topicEntry.articles[loc] && (
             <div className="art-topic-archive">
               <Link href={topicHref(loc, topicEntry.slug)} hrefLang={localeMeta[loc].hreflang}>
-                <span className="ata-label">主题档案</span>
-                <span className="ata-title">
-                  {topicEntry.articles[loc]?.title ?? topicEntry.articles.zh?.title ?? topicEntry.slug}
-                </span>
+                <span className="ata-label">{topicCopy[loc].label}</span>
+                <span className="ata-title">{topicEntry.articles[loc]!.title}</span>
                 <span className="ata-arrow" aria-hidden="true">↗</span>
               </Link>
             </div>

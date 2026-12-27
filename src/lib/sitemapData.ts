@@ -9,6 +9,7 @@ import { loadTopics } from "@/lib/topics";
 import { articleBaseId } from "@/lib/site";
 import { isCloneLocale } from "@/lib/translationSeo";
 import { articleVersionMap } from "@/lib/articleVersions";
+import { CORE_LOCALES, INDEXABLE_LOCALES, filterIndexableVersions, isIndexableLocale } from "@/lib/localeTiers";
 
 export type SitemapEntry = {
   url: string;
@@ -24,9 +25,11 @@ export type SitemapEntry = {
  * 未翻译的英文复读页、空栏目不进 sitemap；lastModified 用真实发布时间。
  */
 export async function buildLocaleSitemap(locale: Locale): Promise<SitemapEntry[]> {
+  // 观察暂停层不进 sitemap（页面可访问但 noindex，避免向搜索引擎推广低价值表面）
+  if (!isIndexableLocale(locale)) return [];
   const urls: SitemapEntry[] = [];
   const loc = locale;
-  const home = buildSitemapAlternates(loc, "");
+  const home = buildSitemapAlternates(loc, "", INDEXABLE_LOCALES);
 
   const articleTimes = new Map<string, number>();
   const articleObjs = new Map<string, { id: string; title: string; summary: string }>();
@@ -60,7 +63,7 @@ export async function buildLocaleSitemap(locale: Locale): Promise<SitemapEntry[]
     alternates: { languages: home.languages },
   });
 
-  const aboutAlts = buildSitemapAlternates(loc, "/about");
+  const aboutAlts = buildSitemapAlternates(loc, "/about", INDEXABLE_LOCALES);
   urls.push({
     url: absUrl(loc, "/about"),
     lastModified: latest,
@@ -69,9 +72,11 @@ export async function buildLocaleSitemap(locale: Locale): Promise<SitemapEntry[]
     alternates: { languages: aboutAlts.languages },
   });
 
-  // GEO 主题实体档案页：数据源与 generateStaticParams 同为 loadTopics()，零死链。
+  // GEO 主题实体档案页：仅核心深度层 + 该主题真实存在的语种（与 topic 页 generateStaticParams 同口径）。
   for (const t of loadTopics()) {
-    const topicAlts = buildSitemapAlternates(loc, `/topic/${t.slug}`);
+    if (!(CORE_LOCALES as readonly Locale[]).includes(loc) || !t.articles[loc]) continue;
+    const present = (CORE_LOCALES as readonly Locale[]).filter((l) => !!t.articles[l]);
+    const topicAlts = buildSitemapAlternates(loc, `/topic/${t.slug}`, present);
     urls.push({
       url: absUrl(loc, `/topic/${t.slug}`),
       lastModified: t.publishedAt ? new Date(t.publishedAt) : latest,
@@ -86,7 +91,7 @@ export async function buildLocaleSitemap(locale: Locale): Promise<SitemapEntry[]
   for (const c of categories) {
     if (c === "recommend" || !hasCategoryPage(c)) continue;
     if (!catsWithContent.has(c)) continue;
-    const alts = buildSitemapAlternates(loc, `/category/${c}`);
+    const alts = buildSitemapAlternates(loc, `/category/${c}`, INDEXABLE_LOCALES);
     urls.push({
       url: absUrl(loc, `/category/${c}`),
       lastModified: latest,
@@ -110,7 +115,7 @@ export async function buildLocaleSitemap(locale: Locale): Promise<SitemapEntry[]
   for (const [id, ts] of articleTimes) {
     const obj = articleObjs.get(id);
     if (obj && isClone(id, obj.title, obj.summary)) continue;
-    const alts = buildSitemapArticleAlternates(loc, id, articleVersionMap(id));
+    const alts = buildSitemapArticleAlternates(loc, id, filterIndexableVersions(articleVersionMap(id)));
     urls.push({
       url: absUrl(loc, `/article/${id}`),
       lastModified: ts ? new Date(ts) : latest,
